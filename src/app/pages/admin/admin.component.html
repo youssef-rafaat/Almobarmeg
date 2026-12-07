@@ -109,6 +109,20 @@
                     </button>
                     <button
                       type="button"
+                      class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold press"
+                      (click)="sendWhatsApp(student)"
+                    >
+                      ابعت الكود واتساب
+                    </button>
+                    <button
+                      type="button"
+                      class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold press"
+                      (click)="copyMessage(student)"
+                    >
+                      انسخ الرسالة
+                    </button>
+                    <button
+                      type="button"
                       class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold press"
                       (click)="resetCode(student)"
                     >

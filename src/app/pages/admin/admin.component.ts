@@ -225,6 +225,57 @@ export class AdminComponent implements OnInit {
     }
   }
 
+  waLink(student: AdminStudent): string {
+    return `https://wa.me/${this.intlPhone(student.phone)}?text=${encodeURIComponent(this.waMessage(student))}`;
+  }
+
+  waMessage(student: AdminStudent): string {
+    return [
+      `ازيك يا ${student.name}`,
+      'دي بيانات دخولك علي منصة المبرمج الخاصة بمادة البرمجة مع مستر يوسف رافت',
+      '',
+      'رقم التليفون',
+      student.phone,
+      'كود الدخول',
+      student.access_code,
+      '',
+      'حافظ عليهم علشان دول دليلك الوحيد انك مسجل علي المنصة',
+      'بالتوفيق',
+    ].join('\n');
+  }
+
+  sendWhatsApp(student: AdminStudent): void {
+    window.open(this.waLink(student), '_blank');
+    this.flash('ok', `فتحنا واتساب برسالة ${student.name}. لو مفتحش، اضغط «انسخ الرسالة».`);
+  }
+
+  async copyMessage(student: AdminStudent): Promise<void> {
+    const text = this.waMessage(student);
+    try {
+      await navigator.clipboard.writeText(text);
+      this.flash('ok', `اتنسخت رسالة ${student.name}. الصقها في واتساب.`);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      document.body.removeChild(area);
+      this.flash('ok', `اتنسخت رسالة ${student.name}. الصقها في واتساب.`);
+    }
+  }
+
+  intlPhone(phone: string): string {
+    const digits = phone.replace(/\D/g, '');
+    if (digits.startsWith('20')) {
+      return digits;
+    }
+    if (digits.startsWith('0')) {
+      return '20' + digits.slice(1);
+    }
+    return digits;
+  }
+
   private errorText(code?: string): string {
     switch (code) {
       case 'phone_exists':

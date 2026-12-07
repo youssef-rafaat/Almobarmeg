@@ -33,7 +33,7 @@ import { ThemeService } from '../core/theme.service';
           </button>
 
           @if (auth.isLoggedIn()) {
-            <span class="hidden lg:inline text-slate-300 text-sm truncate max-w-[9rem]">
+            <span class="inline text-slate-300 text-sm truncate max-w-[5.5rem] sm:max-w-[9rem]">
               {{ auth.student()?.name }}
             </span>
             <button
