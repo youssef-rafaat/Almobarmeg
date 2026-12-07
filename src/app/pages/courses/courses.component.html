@@ -33,6 +33,21 @@
     <p class="text-sm font-bold text-brand-700 mb-3 motion-fade-up">
       {{ content.gradeLabel(course()!.grade) }} — {{ course()!.title }}
     </p>
+    @if (foundation()) {
+      <a
+        [routerLink]="['/course', foundation()!.id]"
+        class="card p-7 mb-10 flex items-center justify-between gap-5 hover-lift press motion-pop border-brand-200 bg-brand-50/40"
+      >
+        <div>
+          <p class="text-xs font-bold text-brand-700 mb-2">قبل المنهج</p>
+          <h2 class="text-xl font-extrabold mb-1">{{ foundation()!.title }}</h2>
+          <p class="text-slate-500 text-sm">{{ foundation()!.description }}</p>
+          <p class="text-slate-400 text-xs mt-2">{{ content.totalLessons(foundation()!) }} دروس تاسيسية</p>
+        </div>
+        <span class="w-14 h-14 shrink-0 rounded-3xl bg-brand-600 text-white grid place-items-center text-2xl">🚀</span>
+      </a>
+    }
+
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3 motion-fade-up" [style.animation-delay.ms]="40">
       تختار تبدأ بأنهي ترم؟
     </h1>

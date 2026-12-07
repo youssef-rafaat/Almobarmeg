@@ -15,6 +15,7 @@ export class CoursesComponent implements OnInit {
   readonly auth = inject(AuthService);
   readonly error = signal('');
   readonly course = signal<Course | undefined>(undefined);
+  readonly foundation = signal<Course | undefined>(undefined);
   readonly terms: Term[] = [1, 2];
 
   async ngOnInit(): Promise<void> {
@@ -24,7 +25,9 @@ export class CoursesComponent implements OnInit {
       this.error.set('تعذر تحميل المحتوى، حدث الصفحة.');
       return;
     }
-    this.course.set(this.content.courseForGrade(this.auth.student()?.grade ?? ''));
+    const grade = this.auth.student()?.grade ?? '';
+    this.course.set(this.content.courseForGrade(grade));
+    this.foundation.set(this.content.foundationForGrade(grade));
   }
 
   lessonsCount(course: Course): number {

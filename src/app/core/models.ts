@@ -27,6 +27,7 @@ export interface Course {
   id: number;
   title: string;
   grade: string;
+  kind?: string;
   description: string;
   chapters: Chapter[];
 }

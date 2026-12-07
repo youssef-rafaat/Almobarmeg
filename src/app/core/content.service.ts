@@ -42,7 +42,11 @@ export class ContentService {
   }
 
   courseForGrade(grade: string): Course | undefined {
-    return this.coursesSignal().find((course) => course.grade === grade);
+    return this.coursesSignal().find((course) => course.grade === grade && course.kind !== 'foundation');
+  }
+
+  foundationForGrade(grade: string): Course | undefined {
+    return this.coursesSignal().find((course) => course.grade === grade && course.kind === 'foundation');
   }
 
   termChapters(course: Course, term: Term): Chapter[] {

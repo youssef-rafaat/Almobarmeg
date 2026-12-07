@@ -34,7 +34,7 @@
               <h2 class="text-lg font-bold">{{ chapter.title }}</h2>
               <p class="text-slate-500 text-sm mt-1">
                 {{ chapter.lessons.length }} درس
-                @if (!term()) {
+                @if (!term() && course()!.kind !== 'foundation') {
                   <span class="mx-2 text-slate-300">·</span>
                   {{ content.termLabel(chapter.term) }}
                 }
