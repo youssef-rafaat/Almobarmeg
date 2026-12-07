@@ -9,53 +9,145 @@
       <a routerLink="/courses" class="btn-primary">رجوع للترمات</a>
     </div>
   } @else if (result()) {
-    <div class="card p-8 md:p-10 text-center motion-fade-up">
-      <p class="text-slate-500 mb-6">{{ title() }} — {{ payload()!.lesson.title }}</p>
-
-      <div
-        class="w-40 h-40 rounded-full mx-auto grid place-items-center mb-6 motion-score"
-        [class]="percent() >= 60 ? 'bg-brand-50' : 'bg-red-50'"
-      >
+    <!-- نتيجة الطالب -->
+    <div class="card overflow-hidden mb-6 motion-fade-up">
+      <div class="px-6 py-5 md:px-8 md:py-6 bg-slate-950 text-white flex flex-wrap items-center justify-between gap-5">
         <div>
-          <p class="text-4xl font-extrabold" [class]="percent() >= 60 ? 'text-brand-700' : 'text-red-600'">
-            {{ percent() }}%
+          <p class="text-xs font-bold text-brand-300 mb-1">{{ title() }}</p>
+          <h1 class="text-2xl md:text-3xl font-extrabold">{{ result()!.lesson.title }}</h1>
+          <p class="text-slate-400 text-sm mt-2">
+            {{ result()!.lesson.course_title }} · {{ result()!.lesson.chapter_title }}
           </p>
-          <p class="text-slate-500 text-sm">{{ result()!.score }} من {{ result()!.total }}</p>
+        </div>
+
+        <div class="rounded-3xl bg-white/10 ring-1 ring-white/15 px-6 py-4 text-center motion-score">
+          <p class="text-3xl font-extrabold text-brand-300">{{ percent() }}%</p>
+          <p class="text-xs text-slate-300 mt-1">{{ result()!.score }} من {{ result()!.total }}</p>
         </div>
       </div>
 
-      <h1 class="text-2xl font-extrabold mb-2">
-        {{ percent() >= 60 ? 'برافو! عديت 🎉' : 'محاولة كويسة، راجع وحاول تاني 💪' }}
-      </h1>
-      <p class="text-slate-500 mb-8">النتيجة اتسجلت باسمك، وتقدر تشوفها في صفحة نتائجي.</p>
+      <dl class="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 divide-slate-100 md:divide-x md:divide-x-reverse">
+        <div class="px-5 py-4">
+          <dt class="text-xs text-slate-400 mb-1">الوحدة</dt>
+          <dd class="font-extrabold">{{ result()!.lesson.chapter_sort }}</dd>
+        </div>
+        <div class="px-5 py-4">
+          <dt class="text-xs text-slate-400 mb-1">الدرس</dt>
+          <dd class="font-extrabold">{{ result()!.lesson.sort }}</dd>
+        </div>
+        <div class="px-5 py-4">
+          <dt class="text-xs text-slate-400 mb-1">اسم الطالب</dt>
+          <dd class="font-extrabold">{{ result()!.student.name }}</dd>
+        </div>
+        <div class="px-5 py-4">
+          <dt class="text-xs text-slate-400 mb-1">رقم الموبايل</dt>
+          <dd class="font-extrabold" dir="ltr">{{ result()!.student.phone }}</dd>
+        </div>
+      </dl>
 
-      <div class="flex flex-wrap justify-center gap-3">
-        <button type="button" class="btn-ghost" (click)="retry()">حاول تاني</button>
-        <a
-          [routerLink]="['/lesson', payload()!.lesson.id]"
-          [queryParams]="{ term: term() || null }"
-          class="btn-primary"
-          >رجوع للدرس</a
+      <div class="px-6 py-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-sm text-slate-500">
+          {{ result()!.score }} صح من {{ result()!.total }} · النتيجة اتسجلت باسمك
+        </p>
+        <div class="flex gap-2">
+          <button type="button" class="btn-ghost text-sm px-4 py-2" (click)="retry()">حاول تاني</button>
+          <a
+            [routerLink]="['/lesson', result()!.lesson.id]"
+            [queryParams]="{ term: result()!.lesson.chapter_term }"
+            class="btn-primary text-sm px-4 py-2"
+            >رجوع للدرس</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- نموذج الإجابة -->
+    <h2 class="text-xl font-extrabold mb-4 motion-fade-up">نموذج الإجابة</h2>
+    <div class="space-y-4">
+      @for (item of result()!.review; track item.id; let i = $index) {
+        <article
+          class="card p-5 md:p-7 motion-fade-up"
+          [style.animation-delay.ms]="i * 30"
         >
-      </div>
-
-      <div class="mt-10 text-right">
-        <h2 class="font-extrabold mb-4">مراجعة الإجابات</h2>
-        <div class="space-y-2">
-          @for (question of questions; track question.id; let i = $index) {
-            <div
-              class="rounded-2xl px-4 py-3 flex items-start gap-3 motion-fade-up"
-              [class]="result()!.results[i] ? 'bg-brand-50' : 'bg-red-50'"
-              [style.animation-delay.ms]="i * 25"
+          <div class="flex items-start gap-3 mb-5">
+            <span
+              class="shrink-0 w-10 h-10 rounded-xl grid place-items-center font-extrabold"
+              [class]="item.is_correct ? 'bg-brand-100 text-brand-800' : 'bg-red-100 text-red-700'"
             >
-              <span class="font-extrabold" [class]="result()!.results[i] ? 'text-brand-700' : 'text-red-600'">
-                {{ result()!.results[i] ? '✓' : '✕' }}
-              </span>
-              <p class="text-slate-700 text-sm leading-6">{{ i + 1 }}. {{ question.question }}</p>
-            </div>
-          }
-        </div>
-      </div>
+              {{ i + 1 }}
+            </span>
+            <h3 class="text-lg font-bold leading-8 flex-1">{{ item.question }}</h3>
+            <span
+              class="shrink-0 text-xs font-extrabold px-3 py-1.5 rounded-xl"
+              [class]="item.is_correct ? 'bg-brand-50 text-brand-700' : 'bg-red-50 text-red-700'"
+            >
+              {{ item.is_correct ? '✓ صح' : '✕ غلط' }}
+            </span>
+          </div>
+
+          <div class="space-y-2.5">
+            @for (option of item.options; track $index; let oi = $index) {
+              <div
+                class="rounded-2xl border-2 px-4 py-3 transition"
+                [class]="
+                  oi === item.correct
+                    ? 'border-brand-500 bg-brand-50 text-brand-800 font-bold'
+                    : oi === item.chosen
+                      ? 'border-red-400 bg-red-50 text-red-700 font-bold'
+                      : 'border-slate-200 bg-white text-slate-500 opacity-60'
+                "
+              >
+                <div class="flex items-center gap-3">
+                  <span
+                    class="w-8 h-8 rounded-lg grid place-items-center text-sm font-extrabold shrink-0"
+                    [class]="
+                      oi === item.correct
+                        ? 'bg-brand-500 text-white'
+                        : oi === item.chosen
+                          ? 'bg-red-500 text-white'
+                          : 'bg-slate-100 text-slate-500'
+                    "
+                  >
+                    {{ oi + 1 }}
+                  </span>
+                  <span class="flex-1">{{ option }}</span>
+                  @if (oi === item.correct) {
+                    <span class="font-extrabold text-brand-700">✓</span>
+                  }
+                  @if (oi === item.chosen && oi !== item.correct) {
+                    <span class="font-extrabold text-red-600">✕</span>
+                  }
+                  @if (oi === item.chosen && oi === item.correct) {
+                    <span class="text-xs font-bold text-brand-700">إجابتك</span>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+
+          <div class="mt-4">
+            @if (item.is_correct) {
+              <p class="rounded-xl bg-brand-50 text-brand-800 border border-brand-200 px-4 py-2.5 text-sm font-bold">
+                ✅ إجابة صحيحة
+              </p>
+            } @else {
+              <div class="rounded-xl bg-red-50 text-red-700 border border-red-200 px-4 py-2.5 text-sm">
+                <p class="font-bold">
+                  @if (item.chosen === null) {
+                    ❌ سؤال من غير إجابة
+                  } @else {
+                    ❌ إجابة غير صحيحة
+                  }
+                </p>
+                <p class="mt-1">
+                  الإجابة الصحيحة:
+                  <strong>{{ item.options[item.correct] }}</strong>
+                </p>
+              </div>
+            }
+          </div>
+        </article>
+      }
     </div>
   } @else {
     <div class="flex items-center justify-between gap-4 mb-6">

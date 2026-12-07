@@ -61,11 +61,35 @@ export interface Attempt {
   created_at: string;
 }
 
+export interface ReviewItem {
+  id: number;
+  question: string;
+  options: string[];
+  correct: number;
+  chosen: number | null;
+  is_correct: boolean;
+}
+
+export interface AttemptLessonInfo {
+  id: number;
+  title: string;
+  sort: number;
+  chapter_id: number;
+  chapter_title: string;
+  chapter_sort: number;
+  chapter_term: Term;
+  course_id: number;
+  course_title: string;
+}
+
 export interface AttemptResult {
   score: number;
   total: number;
   results: boolean[];
   attempt_id: number;
+  review: ReviewItem[];
+  lesson: AttemptLessonInfo;
+  student: { name: string; phone: string };
 }
 
 export interface TeacherStudent {
