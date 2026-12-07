@@ -132,6 +132,7 @@ export interface AdminStudent {
   attempts: number;
   last_activity: string | null;
   avg_percent: number | null;
+  created_at?: string | null;
 }
 
 export interface AdminSaveResult {

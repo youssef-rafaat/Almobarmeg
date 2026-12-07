@@ -41,14 +41,63 @@
     </div>
   </div>
 
-  <div class="mb-4">
+  <div class="card p-4 mb-4 space-y-3">
     <input
       type="search"
       placeholder="ابحث بالاسم أو رقم الموبايل..."
-      class="w-full md:w-96 rounded-2xl border border-slate-200 px-4 py-3 text-sm"
+      class="w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm"
       [ngModel]="search()"
-      (ngModelChange)="search.set($event)"
+      (ngModelChange)="setSearch($event)"
     />
+
+    <div class="flex flex-col sm:flex-row gap-3">
+      <label class="flex-1">
+        <span class="block text-xs font-bold text-slate-500 mb-1.5">الصف</span>
+        <select
+          class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-bold"
+          [ngModel]="gradeFilter()"
+          (ngModelChange)="setGrade($event)"
+        >
+          <option value="all">كل الصفوف</option>
+          <option value="1st-secondary">أولى ثانوي</option>
+          <option value="2nd-secondary">تانية ثانوي</option>
+          @if (hasFoundation()) {
+            <option value="foundation">التأسيس</option>
+          }
+        </select>
+      </label>
+
+      <label class="flex-1">
+        <span class="block text-xs font-bold text-slate-500 mb-1.5">ترتيب حسب</span>
+        <select
+          class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-bold"
+          [ngModel]="sortKey()"
+          (ngModelChange)="setSortKey($event)"
+        >
+          <option value="name">الاسم</option>
+          <option value="avg">المتوسط</option>
+          <option value="attempts">عدد المحاولات</option>
+          <option value="created">تاريخ الإضافة</option>
+        </select>
+      </label>
+
+      <div class="flex items-end">
+        <button
+          type="button"
+          class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-bold press"
+          (click)="toggleSortDir()"
+        >
+          {{ sortDir() === 'asc' ? 'تصاعدي ↑' : 'تنازلي ↓' }}
+        </button>
+      </div>
+    </div>
+
+    <p class="text-xs font-bold text-slate-500">
+      النتائج: {{ range().total }} من {{ totals().all }} حساب
+      @if (gradeFilter() !== 'all' || search().trim()) {
+        <span> — بعد الفلترة والبحث</span>
+      }
+    </p>
   </div>
 
   @if (loading()) {
@@ -69,7 +118,7 @@
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
-          @for (student of filtered(); track student.id) {
+          @for (student of paged(); track student.id) {
             <tr class="hover:bg-slate-50 align-top">
               <td class="px-4 py-3 font-bold">
                 {{ student.name }}
@@ -146,6 +195,30 @@
           }
         </tbody>
       </table>
+    </div>
+
+    <div class="card flex flex-wrap items-center justify-between gap-3 px-4 py-3 mt-3">
+      <p class="text-xs font-bold text-slate-500">
+        صفحة {{ currentPage() }} من {{ pageCount() }} — بنعرض {{ range().from }} إلى {{ range().to }} من {{ range().total }}
+      </p>
+      <div class="flex gap-2">
+        <button
+          type="button"
+          class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold press disabled:opacity-40 disabled:cursor-not-allowed"
+          [disabled]="currentPage() <= 1"
+          (click)="prevPage()"
+        >
+          السابق
+        </button>
+        <button
+          type="button"
+          class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold press disabled:opacity-40 disabled:cursor-not-allowed"
+          [disabled]="currentPage() >= pageCount()"
+          (click)="nextPage()"
+        >
+          التالي
+        </button>
+      </div>
     </div>
   }
 

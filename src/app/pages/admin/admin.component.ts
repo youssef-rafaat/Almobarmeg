@@ -28,6 +28,11 @@ export class AdminComponent implements OnInit {
   readonly busy = signal(false);
   readonly message = signal<{ kind: 'ok' | 'err'; text: string } | null>(null);
   readonly search = signal('');
+  readonly gradeFilter = signal<'all' | '1st-secondary' | '2nd-secondary' | 'foundation'>('all');
+  readonly sortKey = signal<'name' | 'avg' | 'attempts' | 'created'>('name');
+  readonly sortDir = signal<'asc' | 'desc'>('asc');
+  readonly page = signal(1);
+  readonly pageSize = 15;
   readonly formOpen = signal(false);
   readonly editingId = signal<number | null>(null);
   readonly form = signal<AdminForm>({
@@ -40,14 +45,98 @@ export class AdminComponent implements OnInit {
 
   readonly filtered = computed(() => {
     const q = this.search().trim().toLowerCase();
-    const rows = this.students();
-    if (!q) {
-      return rows;
+    const grade = this.gradeFilter();
+    let rows = this.students();
+    if (grade !== 'all') {
+      rows = rows.filter((student) => student.grade === grade);
     }
-    return rows.filter(
-      (student) => student.name.toLowerCase().includes(q) || student.phone.includes(q),
-    );
+    if (q) {
+      rows = rows.filter(
+        (student) => student.name.toLowerCase().includes(q) || student.phone.includes(q),
+      );
+    }
+    const key = this.sortKey();
+    const dir = this.sortDir() === 'asc' ? 1 : -1;
+    return [...rows].sort((a, b) => {
+      let diff = 0;
+      if (key === 'name') {
+        diff = a.name.localeCompare(b.name, 'ar');
+      } else if (key === 'avg') {
+        diff = (a.avg_percent ?? -1) - (b.avg_percent ?? -1);
+      } else if (key === 'attempts') {
+        diff = a.attempts - b.attempts;
+      } else {
+        diff = (a.created_at ?? '').localeCompare(b.created_at ?? '');
+      }
+      if (diff === 0) {
+        diff = a.name.localeCompare(b.name, 'ar');
+      }
+      return diff * dir;
+    });
   });
+
+  readonly pageCount = computed(() => Math.max(1, Math.ceil(this.filtered().length / this.pageSize)));
+
+  readonly paged = computed(() => {
+    const current = Math.min(this.page(), this.pageCount());
+    const start = (current - 1) * this.pageSize;
+    return this.filtered().slice(start, start + this.pageSize);
+  });
+
+  readonly currentPage = computed(() => Math.min(this.page(), this.pageCount()));
+
+  readonly range = computed(() => {
+    const total = this.filtered().length;
+    if (!total) {
+      return { from: 0, to: 0, total: 0 };
+    }
+    const current = this.currentPage();
+    const from = (current - 1) * this.pageSize + 1;
+    const to = Math.min(current * this.pageSize, total);
+    return { from, to, total };
+  });
+
+  readonly hasFoundation = computed(() =>
+    this.students().some((student) => student.grade === 'foundation'),
+  );
+
+  setSearch(value: string): void {
+    this.search.set(value);
+    this.page.set(1);
+  }
+
+  setGrade(value: 'all' | '1st-secondary' | '2nd-secondary' | 'foundation'): void {
+    this.gradeFilter.set(value);
+    this.page.set(1);
+  }
+
+  setSortKey(value: 'name' | 'avg' | 'attempts' | 'created'): void {
+    this.sortKey.set(value);
+    this.page.set(1);
+  }
+
+  toggleSortDir(): void {
+    this.sortDir.set(this.sortDir() === 'asc' ? 'desc' : 'asc');
+    this.page.set(1);
+  }
+
+  prevPage(): void {
+    this.page.set(Math.max(1, this.currentPage() - 1));
+  }
+
+  nextPage(): void {
+    this.page.set(Math.min(this.pageCount(), this.currentPage() + 1));
+  }
+
+  sortLabel(): string {
+    const labels: Record<string, string> = {
+      name: 'الاسم',
+      avg: 'المتوسط',
+      attempts: 'عدد المحاولات',
+      created: 'تاريخ الإضافة',
+    };
+    return labels[this.sortKey()] ?? 'الاسم';
+  }
 
   readonly totals = computed(() => {
     const rows = this.students();
@@ -231,7 +320,7 @@ export class AdminComponent implements OnInit {
 
   waMessage(student: AdminStudent): string {
     return [
-      `ازيك يا ${student.name}`,
+      `ازيك يا ${student.name} 💚`,
       'دي بيانات دخولك علي منصة المبرمج الخاصة بمادة البرمجة مع مستر يوسف رافت',
       '',
       'رقم التليفون',
@@ -240,7 +329,7 @@ export class AdminComponent implements OnInit {
       student.access_code,
       '',
       'حافظ عليهم علشان دول دليلك الوحيد انك مسجل علي المنصة',
-      'بالتوفيق',
+      'بالتوفيق 💚',
     ].join('\n');
   }
 
