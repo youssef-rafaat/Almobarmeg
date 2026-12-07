@@ -38,15 +38,15 @@
       <dl class="grid grid-cols-3 gap-4 max-w-md motion-fade-up" style="animation-delay: 240ms">
         <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 px-4 py-3">
           <dt class="text-xs text-slate-400 mb-1">الدروس</dt>
-          <dd class="text-2xl font-extrabold text-brand-300">41</dd>
+          <dd class="text-2xl font-extrabold text-brand-300">{{ lessons() }}</dd>
         </div>
         <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 px-4 py-3">
-          <dt class="text-xs text-slate-400 mb-1">الأسئلة</dt>
-          <dd class="text-2xl font-extrabold text-brand-300">1250</dd>
+          <dt class="text-xs text-slate-400 mb-1">الوحدات</dt>
+          <dd class="text-2xl font-extrabold text-brand-300">{{ chapters() }}</dd>
         </div>
         <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 px-4 py-3">
-          <dt class="text-xs text-slate-400 mb-1">الكورسات</dt>
-          <dd class="text-2xl font-extrabold text-brand-300">2</dd>
+          <dt class="text-xs text-slate-400 mb-1">الصفوف</dt>
+          <dd class="text-2xl font-extrabold text-brand-300">{{ courses() }}</dd>
         </div>
       </dl>
     </div>
