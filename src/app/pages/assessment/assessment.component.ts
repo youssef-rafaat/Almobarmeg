@@ -34,9 +34,16 @@ export class AssessmentComponent implements OnInit {
     await this.content.ensureLoaded();
 
     try {
-      const payload = await this.data.lesson(lessonId, kind);
+      const [payload, existing] = await Promise.all([
+        this.data.lesson(lessonId, kind),
+        this.data.attemptForLesson(lessonId, kind),
+      ]);
       this.payload.set(payload);
-      this.answers.set(new Array(payload?.questions.length ?? 0).fill(-1));
+      if (existing?.exists) {
+        this.result.set(existing);
+      } else {
+        this.answers.set(new Array(payload?.questions.length ?? 0).fill(-1));
+      }
     } catch {
       this.error.set('تعذر تحميل الأسئلة، جرب تحدث الصفحة.');
     } finally {
@@ -109,13 +116,6 @@ export class AssessmentComponent implements OnInit {
     } finally {
       this.saving.set(false);
     }
-  }
-
-  retry(): void {
-    this.result.set(null);
-    this.index.set(0);
-    this.answers.set(new Array(this.questions.length).fill(-1));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   percent(): number {

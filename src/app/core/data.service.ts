@@ -5,6 +5,7 @@ import { supabase } from './supabase.client';
 import { AuthService } from './auth.service';
 import {
   AdminSaveResult,
+  AttemptLookup,
   AdminStudent,
   AdminStudentDetail,
   AssessmentKind,
@@ -38,6 +39,13 @@ export class DataService {
       p_lesson_id: lessonId,
       p_kind: kind,
       p_answers: answers,
+    });
+  }
+
+  async attemptForLesson(lessonId: number, kind: AssessmentKind): Promise<AttemptLookup | null> {
+    return this.rpc<AttemptLookup>('attempt_for_lesson', {
+      p_lesson_id: lessonId,
+      p_kind: kind,
     });
   }
 

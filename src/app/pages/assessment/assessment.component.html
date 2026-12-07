@@ -50,7 +50,6 @@
           {{ result()!.score }} صح من {{ result()!.total }} · النتيجة اتسجلت باسمك
         </p>
         <div class="flex gap-2">
-          <button type="button" class="btn-ghost text-sm px-4 py-2" (click)="retry()">حاول تاني</button>
           <a
             [routerLink]="['/lesson', result()!.lesson.id]"
             [queryParams]="{ term: result()!.lesson.chapter_term }"

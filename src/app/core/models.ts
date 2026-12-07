@@ -94,6 +94,10 @@ export interface AttemptResult {
   student: { name: string; phone: string };
 }
 
+export interface AttemptLookup extends AttemptResult {
+  exists: boolean;
+}
+
 export interface TeacherStudent {
   id: number;
   name: string;
