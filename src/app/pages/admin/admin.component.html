@@ -103,7 +103,7 @@
   @if (loading()) {
     <div class="card p-10 text-center text-slate-500">بنحمل البيانات...</div>
   } @else {
-    <div class="card overflow-x-auto">
+    <div class="card overflow-x-auto hidden md:block">
       <table class="w-full text-right text-sm min-w-[52rem]">
         <thead class="bg-slate-50 text-slate-500">
           <tr>
@@ -195,6 +195,86 @@
           }
         </tbody>
       </table>
+    </div>
+
+    <div class="md:hidden space-y-3">
+      @for (student of paged(); track student.id) {
+        <div class="card p-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="font-extrabold">
+                {{ student.name }}
+                @if (student.role !== 'student') {
+                  <span class="text-xs text-brand-700 font-bold">({{ student.role === 'teacher' ? 'مدرس' : student.role }})</span>
+                }
+              </p>
+              <p class="text-sm text-slate-500 mt-1" dir="ltr">{{ student.phone }}</p>
+            </div>
+            @if (student.is_active) {
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 rounded-full px-2.5 py-1 shrink-0">منشط</span>
+            } @else {
+              <span class="text-xs font-bold text-rose-700 bg-rose-50 rounded-full px-2.5 py-1 shrink-0">غير منشط</span>
+            }
+          </div>
+
+          <div class="flex flex-wrap gap-2 mt-3 text-xs font-bold">
+            <span class="bg-slate-100 rounded-full px-2.5 py-1">{{ gradeLabel(student.grade) }}</span>
+            <span class="bg-slate-100 rounded-full px-2.5 py-1 font-mono tracking-widest" dir="ltr">{{ student.access_code }}</span>
+            <span class="bg-slate-100 rounded-full px-2.5 py-1">{{ student.attempts }} محاولة</span>
+            <span class="bg-slate-100 rounded-full px-2.5 py-1">{{ student.avg_percent !== null ? student.avg_percent + '%' : '—' }}</span>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            <button
+              type="button"
+              class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold press"
+              (click)="openEdit(student)"
+            >
+              تعديل
+            </button>
+            @if (student.role === 'student') {
+              <button
+                type="button"
+                class="px-2.5 py-1.5 rounded-xl text-xs font-bold press"
+                [class]="student.is_active ? 'bg-amber-100 hover:bg-amber-200 text-amber-900' : 'bg-emerald-100 hover:bg-emerald-200 text-emerald-900'"
+                (click)="toggleActive(student)"
+              >
+                {{ student.is_active ? 'الغاء التنشيط' : 'تنشيط' }}
+              </button>
+              <button
+                type="button"
+                class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold press"
+                (click)="sendWhatsApp(student)"
+              >
+                ابعت الكود واتساب
+              </button>
+              <button
+                type="button"
+                class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold press"
+                (click)="copyMessage(student)"
+              >
+                انسخ الرسالة
+              </button>
+              <button
+                type="button"
+                class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold press"
+                (click)="resetCode(student)"
+              >
+                كود جديد
+              </button>
+              <button
+                type="button"
+                class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-bold press"
+                (click)="remove(student)"
+              >
+                حذف
+              </button>
+            }
+          </div>
+        </div>
+      } @empty {
+        <div class="card p-8 text-center text-slate-500">مفيش نتائج.</div>
+      }
     </div>
 
     <div class="card flex flex-wrap items-center justify-between gap-3 px-4 py-3 mt-3">
