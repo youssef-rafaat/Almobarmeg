@@ -23,8 +23,11 @@ export class AssessmentComponent implements OnInit {
   readonly loading = signal(true);
   readonly saving = signal(false);
   readonly error = signal('');
+  readonly term = signal<number>(0);
 
   async ngOnInit(): Promise<void> {
+    const rawTerm = Number(this.route.snapshot.queryParamMap.get('term') ?? 0);
+    this.term.set(rawTerm === 1 || rawTerm === 2 ? rawTerm : 0);
     const kind = (this.route.snapshot.data['kind'] ?? 'quiz') as AssessmentKind;
     this.kind.set(kind);
     const lessonId = Number(this.route.snapshot.paramMap.get('id'));

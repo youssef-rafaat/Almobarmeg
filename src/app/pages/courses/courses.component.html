@@ -1,32 +1,77 @@
-<section class="mx-auto max-w-6xl px-4 md:px-6 py-12 md:py-16">
-  <h1 class="text-3xl font-extrabold mb-2">الكورسات</h1>
-  <p class="text-slate-500 mb-10">اختار صفك وابدأ من أول درس.</p>
-
+<section class="mx-auto max-w-5xl px-4 md:px-6 py-12 md:py-16">
   @if (error()) {
     <p class="rounded-2xl bg-red-50 text-red-700 px-4 py-3 font-bold">{{ error() }}</p>
   } @else if (content.loading() && content.courses().length === 0) {
     <div class="card p-10 text-center text-slate-500">بنجهز المحتوى...</div>
-  } @else {
+  } @else if (auth.isTeacher()) {
+    <h1 class="text-3xl font-extrabold mb-2">الكورسات</h1>
+    <p class="text-slate-500 mb-10">الصفين، كل واحد بترمين.</p>
+
     <div class="grid md:grid-cols-2 gap-6">
-      @for (course of content.courses(); track course.id) {
-        <article class="card p-8 flex flex-col">
+      @for (item of content.courses(); track item.id; let i = $index) {
+        <article class="card p-8 flex flex-col hover-lift motion-fade-up" [style.animation-delay.ms]="i * 60">
           <div class="flex items-center gap-3 mb-4">
             <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center text-2xl">🎓</div>
-            <span class="text-sm font-bold text-brand-700">{{ content.gradeLabel(course.grade) }}</span>
+            <span class="text-sm font-bold text-brand-700">{{ content.gradeLabel(item.grade) }}</span>
           </div>
 
-          <h2 class="text-xl font-extrabold mb-3">{{ course.title }}</h2>
-          <p class="text-slate-500 leading-7 mb-6 flex-1">{{ course.description }}</p>
+          <h2 class="text-xl font-extrabold mb-3">{{ item.title }}</h2>
+          <p class="text-slate-500 leading-7 mb-6 flex-1">{{ item.description }}</p>
 
           <div class="flex gap-3 text-sm text-slate-500 mb-6">
-            <span class="px-3 py-1.5 rounded-xl bg-slate-50">{{ course.chapters.length }} فصل</span>
-            <span class="px-3 py-1.5 rounded-xl bg-slate-50">{{ lessonsCount(course) }} درس</span>
+            <span class="px-3 py-1.5 rounded-xl bg-slate-50">{{ item.chapters.length }} فصل</span>
+            <span class="px-3 py-1.5 rounded-xl bg-slate-50">{{ lessonsCount(item) }} درس</span>
           </div>
 
-          <a [routerLink]="['/course', course.id]" class="btn-primary w-full">ادخل الكورس</a>
+          <a [routerLink]="['/course', item.id]" class="btn-primary w-full press">ادخل الكورس</a>
         </article>
-      } @empty {
-        <div class="card p-10 text-center text-slate-500">مفيش كورسات متاحة لحسابك دلوقتي.</div>
+      }
+    </div>
+  } @else if (!course()) {
+    <div class="card p-10 text-center text-slate-500">مفيش محتوى متاح لصفك دلوقتي. كلم مستر يوسف.</div>
+  } @else {
+    <p class="text-sm font-bold text-brand-700 mb-3 motion-fade-up">
+      {{ content.gradeLabel(course()!.grade) }} — {{ course()!.title }}
+    </p>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3 motion-fade-up" [style.animation-delay.ms]="40">
+      تختار تبدأ بأنهي ترم؟
+    </h1>
+    <p class="text-slate-500 mb-10 motion-fade-up" [style.animation-delay.ms]="80">
+      اختار الترم وهتلاقي فصوله ودروسه كلها جوه.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      @for (term of terms; track term; let i = $index) {
+        <a
+          [routerLink]="['/course', course()!.id]"
+          [queryParams]="{ term: term }"
+          class="card p-8 flex flex-col hover-lift press motion-pop group"
+          [style.animation-delay.ms]="120 + i * 80"
+        >
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-14 h-14 rounded-3xl grid place-items-center text-2xl"
+                 [class]="term === 1 ? 'bg-brand-50 text-brand-700' : 'bg-slate-900 text-brand-300'">
+              {{ term === 1 ? '①' : '②' }}
+            </div>
+            <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-50 text-slate-500">
+              {{ termChapters(term) }} فصل · {{ termLessons(term) }} درس
+            </span>
+          </div>
+
+          <h2 class="text-2xl font-extrabold mb-2">{{ content.termLabel(term) }}</h2>
+          <p class="text-slate-500 leading-7 mb-6 flex-1">
+            @if (term === 1) {
+              ابدأ من أول المنهج: الفصول والدروس والاختبارات بتاعة الترم الأول.
+            } @else {
+              كمّل المنهج: فصول الترم الثاني ودروسه وواجباته.
+            }
+          </p>
+
+          <span class="inline-flex items-center gap-2 font-bold text-brand-700">
+            ادخل الترم
+            <span class="transition-transform duration-200 group-hover:-translate-x-1">←</span>
+          </span>
+        </a>
       }
     </div>
   }

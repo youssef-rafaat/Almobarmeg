@@ -6,14 +6,14 @@
   } @else if (questions.length === 0) {
     <div class="card p-10 text-center">
       <p class="text-slate-500 mb-5">مفيش أسئلة في الجزء ده لسه.</p>
-      <a routerLink="/courses" class="btn-primary">رجوع للكورسات</a>
+      <a routerLink="/courses" class="btn-primary">رجوع للترمات</a>
     </div>
   } @else if (result()) {
-    <div class="card p-8 md:p-10 text-center">
+    <div class="card p-8 md:p-10 text-center motion-fade-up">
       <p class="text-slate-500 mb-6">{{ title() }} — {{ payload()!.lesson.title }}</p>
 
       <div
-        class="w-40 h-40 rounded-full mx-auto grid place-items-center mb-6"
+        class="w-40 h-40 rounded-full mx-auto grid place-items-center mb-6 motion-score"
         [class]="percent() >= 60 ? 'bg-brand-50' : 'bg-red-50'"
       >
         <div>
@@ -31,7 +31,12 @@
 
       <div class="flex flex-wrap justify-center gap-3">
         <button type="button" class="btn-ghost" (click)="retry()">حاول تاني</button>
-        <a [routerLink]="['/lesson', payload()!.lesson.id]" class="btn-primary">رجوع للدرس</a>
+        <a
+          [routerLink]="['/lesson', payload()!.lesson.id]"
+          [queryParams]="{ term: term() || null }"
+          class="btn-primary"
+          >رجوع للدرس</a
+        >
       </div>
 
       <div class="mt-10 text-right">
@@ -39,8 +44,9 @@
         <div class="space-y-2">
           @for (question of questions; track question.id; let i = $index) {
             <div
-              class="rounded-2xl px-4 py-3 flex items-start gap-3"
+              class="rounded-2xl px-4 py-3 flex items-start gap-3 motion-fade-up"
               [class]="result()!.results[i] ? 'bg-brand-50' : 'bg-red-50'"
+              [style.animation-delay.ms]="i * 25"
             >
               <span class="font-extrabold" [class]="result()!.results[i] ? 'text-brand-700' : 'text-red-600'">
                 {{ result()!.results[i] ? '✓' : '✕' }}
@@ -63,17 +69,17 @@
     </div>
 
     <div class="h-2 rounded-full bg-slate-200 mb-6 overflow-hidden">
-      <div class="h-full bg-brand-500 transition-all" [style.width.%]="progress()"></div>
+      <div class="h-full bg-brand-500 transition-all duration-300 ease-out" [style.width.%]="progress()"></div>
     </div>
 
-    <div class="card p-7 md:p-8">
+    <div class="card p-7 md:p-8 motion-fade-up">
       <p class="text-lg font-bold leading-8 mb-6">{{ current().question }}</p>
 
       <div class="space-y-3">
         @for (option of current().options; track $index; let i = $index) {
           <button
             type="button"
-            class="w-full text-right rounded-2xl border px-5 py-4 transition"
+            class="w-full text-right rounded-2xl border px-5 py-4 transition press"
             [class]="
               answers()[index()] === i
                 ? 'border-brand-500 bg-brand-50 text-brand-900 font-bold'

@@ -26,3 +26,140 @@ body {
 .card {
   @apply bg-white rounded-3xl border border-slate-100 shadow-sm;
 }
+
+/* ---------- motion ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes score-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(18px, -14px) scale(1.07);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes sheen {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+
+.motion-fade-up {
+  animation: fade-up 0.3s ease-out both;
+}
+
+.motion-pop {
+  animation: pop-in 0.22s ease-out both;
+}
+
+.motion-score {
+  animation: score-pop 0.32s ease-out both;
+}
+
+.motion-float {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+.motion-drift {
+  animation: drift 14s ease-in-out infinite;
+}
+
+.hover-lift {
+  transition:
+    transform 0.2s ease-out,
+    box-shadow 0.2s ease-out,
+    border-color 0.2s ease-out;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px -18px rgba(15, 23, 42, 0.35);
+}
+
+.press {
+  transition: transform 0.12s ease-out;
+}
+
+.press:active {
+  transform: scale(0.985);
+}
+
+/* route transitions (View Transitions API) */
+::view-transition-old(root) {
+  animation: fade-up 0.16s ease-out reverse both;
+}
+
+::view-transition-new(root) {
+  animation: fade-up 0.24s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

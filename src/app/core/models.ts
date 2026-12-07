@@ -12,10 +12,13 @@ export interface Lesson {
   sort: number;
 }
 
+export type Term = 1 | 2;
+
 export interface Chapter {
   id: number;
   title: string;
   description: string;
+  term: Term;
   lessons: Lesson[];
 }
 

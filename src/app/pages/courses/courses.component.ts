@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 
 import { ContentService } from '../../core/content.service';
 import { AuthService } from '../../core/auth.service';
-import { Course } from '../../core/models';
+import { Course, Term } from '../../core/models';
 
 @Component({
   selector: 'app-courses',
@@ -14,12 +14,30 @@ export class CoursesComponent implements OnInit {
   readonly content = inject(ContentService);
   readonly auth = inject(AuthService);
   readonly error = signal('');
+  readonly course = signal<Course | undefined>(undefined);
+  readonly terms: Term[] = [1, 2];
 
-  ngOnInit(): void {
-    this.content.ensureLoaded().catch(() => this.error.set('تعذر تحميل الكورسات، حدث الصفحة.'));
+  async ngOnInit(): Promise<void> {
+    try {
+      await this.content.ensureLoaded();
+    } catch {
+      this.error.set('تعذر تحميل المحتوى، حدث الصفحة.');
+      return;
+    }
+    this.course.set(this.content.courseForGrade(this.auth.student()?.grade ?? ''));
   }
 
   lessonsCount(course: Course): number {
     return this.content.totalLessons(course);
+  }
+
+  termLessons(term: Term): number {
+    const course = this.course();
+    return course ? this.content.termLessons(course, term) : 0;
+  }
+
+  termChapters(term: Term): number {
+    const course = this.course();
+    return course ? this.content.termChapters(course, term).length : 0;
   }
 }

@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 
 import { DataService } from './data.service';
-import { Chapter, Course, Lesson } from './models';
+import { Chapter, Course, Lesson, Term } from './models';
 
 export interface LessonLocation {
   course: Course;
@@ -39,6 +39,22 @@ export class ContentService {
 
   course(id: number): Course | undefined {
     return this.coursesSignal().find((course) => course.id === id);
+  }
+
+  courseForGrade(grade: string): Course | undefined {
+    return this.coursesSignal().find((course) => course.grade === grade);
+  }
+
+  termChapters(course: Course, term: Term): Chapter[] {
+    return course.chapters.filter((chapter) => chapter.term === term);
+  }
+
+  termLessons(course: Course, term: Term): number {
+    return this.termChapters(course, term).reduce((sum, chapter) => sum + chapter.lessons.length, 0);
+  }
+
+  termLabel(term: Term): string {
+    return term === 2 ? 'الترم الثاني' : 'الترم الأول';
   }
 
   locateLesson(lessonId: number): LessonLocation | undefined {

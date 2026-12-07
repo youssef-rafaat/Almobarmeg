@@ -1,73 +1,165 @@
-<section class="bg-gradient-to-b from-slate-900 to-slate-800 text-white">
-  <div class="mx-auto max-w-6xl px-4 md:px-6 py-20 md:py-28 grid md:grid-cols-2 gap-12 items-center">
+<!-- hero -->
+<section class="relative overflow-hidden bg-slate-950 text-white">
+  <div class="pointer-events-none absolute inset-0">
+    <div class="absolute -top-32 -right-24 w-[34rem] h-[34rem] rounded-full bg-brand-500/20 blur-3xl motion-drift"></div>
+    <div class="absolute -bottom-40 -left-24 w-[30rem] h-[30rem] rounded-full bg-emerald-400/10 blur-3xl motion-drift" style="animation-delay: -5s"></div>
+    <div
+      class="absolute inset-0 opacity-[0.18]"
+      style="background-image: linear-gradient(to right, rgba(255,255,255,.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.14) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(circle at 50% 20%, black, transparent 72%)"
+    ></div>
+  </div>
+
+  <div class="relative mx-auto max-w-6xl px-4 md:px-6 py-16 md:py-24 grid lg:grid-cols-[1.05fr_.95fr] gap-12 lg:gap-16 items-center">
     <div>
-      <span class="inline-block mb-5 px-4 py-1.5 rounded-full bg-brand-500/15 text-brand-300 text-sm font-bold">
-        منصة المبرمج — البرمجة والذكاء الاصطناعي
+      <span class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/5 ring-1 ring-white/10 text-brand-300 text-sm font-bold motion-fade-up">
+        <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
+        منصة المبرمج — أولى وتانية ثانوي
       </span>
-      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-5">
+
+      <h1 class="text-4xl md:text-5xl xl:text-[3.4rem] font-extrabold leading-[1.15] mb-5 motion-fade-up" style="animation-delay: 60ms">
         اتعلم البرمجة صح،
-        <br />
-        وامتحن نفسك في نفس المكان
+        <span class="block bg-gradient-to-l from-brand-300 via-emerald-200 to-brand-400 bg-clip-text text-transparent">
+          وامتحن نفسك في نفس المكان
+        </span>
       </h1>
-      <p class="text-slate-300 text-lg leading-8 mb-8">
-        شرح منظم، واجبات واختبارات بتتصحح على السيرفر، ونتايجك محفوظة تقدر ترجعلها في أي وقت.
-        لطلاب الصف الأول والثاني الثانوي.
+
+      <p class="text-slate-300 text-lg leading-8 mb-8 max-w-xl motion-fade-up" style="animation-delay: 120ms">
+        تختار ترمك، تلاقي فصوله ودروسه مرتبة، وتحل الاختبار والواجب. الدرجة بتتصحح على السيرفر
+        وبتتحفظ باسمك، وتقدر ترجعلها في أي وقت.
       </p>
-      <div class="flex flex-wrap gap-3">
-        <a routerLink="/courses" class="btn-primary">ابدأ التعلم</a>
+
+      <div class="flex flex-wrap items-center gap-3 mb-10 motion-fade-up" style="animation-delay: 180ms">
+        <a routerLink="/courses" class="btn-primary press shadow-lg shadow-brand-500/20">ابدأ التعلم</a>
         @if (!auth.isLoggedIn()) {
-          <a routerLink="/login" class="btn bg-white/10 text-white hover:bg-white/20">عندي كود دخول</a>
+          <a routerLink="/login" class="btn bg-white/10 text-white hover:bg-white/20 press">عندي كود دخول</a>
         }
       </div>
+
+      <dl class="grid grid-cols-3 gap-4 max-w-md motion-fade-up" style="animation-delay: 240ms">
+        <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 px-4 py-3">
+          <dt class="text-xs text-slate-400 mb-1">الدروس</dt>
+          <dd class="text-2xl font-extrabold text-brand-300">41</dd>
+        </div>
+        <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 px-4 py-3">
+          <dt class="text-xs text-slate-400 mb-1">الأسئلة</dt>
+          <dd class="text-2xl font-extrabold text-brand-300">1250</dd>
+        </div>
+        <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 px-4 py-3">
+          <dt class="text-xs text-slate-400 mb-1">الصفوف</dt>
+          <dd class="text-2xl font-extrabold text-brand-300">2</dd>
+        </div>
+      </dl>
     </div>
 
-    <div class="grid grid-cols-2 gap-4">
-      <div class="rounded-3xl bg-white/5 border border-white/10 p-6">
-        <p class="text-3xl font-extrabold text-brand-300">2</p>
-        <p class="text-slate-300 mt-1">كورس (أولى وتانية ثانوي)</p>
+    <!-- animated visual -->
+    <div class="relative motion-fade-up" style="animation-delay: 160ms">
+      <div class="absolute inset-6 rounded-[2rem] bg-brand-500/20 blur-3xl"></div>
+
+      <div class="relative rounded-3xl bg-slate-900/90 ring-1 ring-white/10 shadow-2xl shadow-black/40 overflow-hidden motion-float">
+        <div class="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-white/5">
+          <span class="w-3 h-3 rounded-full bg-red-400/80"></span>
+          <span class="w-3 h-3 rounded-full bg-amber-300/80"></span>
+          <span class="w-3 h-3 rounded-full bg-brand-400/80"></span>
+          <span class="mx-auto text-[11px] text-slate-400 font-mono">lesson.component.ts</span>
+        </div>
+
+        <pre class="px-5 py-5 text-[12.5px] leading-7 font-mono overflow-hidden"><code><span class="text-slate-500">// الدرس جاهز</span>
+<span class="text-fuchsia-300">const</span> <span class="text-sky-300">term</span> = <span class="text-amber-200">1</span>;
+<span class="text-fuchsia-300">const</span> <span class="text-sky-300">lesson</span> = <span class="text-brand-300">await</span> api.<span class="text-emerald-200">lesson</span>(<span class="text-amber-200">101</span>);
+
+<span class="text-brand-300">if</span> (student.<span class="text-emerald-200">answers</span>) &#123;
+  <span class="text-sky-300">score</span> = <span class="text-brand-300">await</span> api.<span class="text-emerald-200">submit</span>(answers);
+&#125;</code></pre>
+
+        <div class="relative border-t border-white/10 px-5 py-4 flex items-center justify-between">
+          <span class="text-xs text-slate-400">نتيجة الاختبار</span>
+          <span class="text-lg font-extrabold text-brand-300">90%</span>
+          <span class="absolute inset-x-5 bottom-0 h-px overflow-hidden">
+            <span class="block h-px w-1/3 bg-brand-400/70" style="animation: sheen 3.2s ease-in-out infinite"></span>
+          </span>
+        </div>
       </div>
-      <div class="rounded-3xl bg-white/5 border border-white/10 p-6">
-        <p class="text-3xl font-extrabold text-brand-300">41</p>
-        <p class="text-slate-300 mt-1">درس منظم في فصول</p>
+
+      <div class="absolute -top-4 -left-4 rounded-2xl bg-white text-slate-900 px-4 py-3 shadow-xl shadow-black/20 motion-float" style="animation-delay: -2s">
+        <p class="text-[11px] text-slate-500">الترم الأول</p>
+        <p class="text-sm font-extrabold">3 فصول · 10 دروس</p>
       </div>
-      <div class="rounded-3xl bg-white/5 border border-white/10 p-6">
-        <p class="text-3xl font-extrabold text-brand-300">1250</p>
-        <p class="text-slate-300 mt-1">سؤال وواجب</p>
-      </div>
-      <div class="rounded-3xl bg-white/5 border border-white/10 p-6">
-        <p class="text-3xl font-extrabold text-brand-300">100%</p>
-        <p class="text-slate-300 mt-1">النتايج محفوظة</p>
+
+      <div class="absolute -bottom-5 -right-2 rounded-2xl bg-brand-500 text-slate-950 px-4 py-3 shadow-xl shadow-brand-500/30 motion-float" style="animation-delay: -4s">
+        <p class="text-[11px] font-bold opacity-80">الواجب اتسلم</p>
+        <p class="text-sm font-extrabold">✓ اتسجل باسمك</p>
       </div>
     </div>
   </div>
 </section>
 
+<!-- features -->
 <section class="mx-auto max-w-6xl px-4 md:px-6 py-16 md:py-20">
   <h2 class="text-2xl md:text-3xl font-extrabold mb-3">إيه اللي هتلاقيه هنا؟</h2>
   <p class="text-slate-500 mb-10">كل حاجة محتاجها عشان تمشي في المنهج من الأول للآخر.</p>
 
   <div class="grid md:grid-cols-3 gap-6">
-    <div class="card p-7">
+    <div class="card p-7 hover-lift motion-fade-up">
       <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center text-2xl mb-4">📚</div>
-      <h3 class="text-lg font-bold mb-2">دروس مرتبة</h3>
-      <p class="text-slate-500 leading-7">كل كورس مقسم فصول ودروس بالترتيب، تدخل الدرس وتلاقي شرحه واختباره وواجبه.</p>
+      <h3 class="text-lg font-bold mb-2">ترمات وفصول مرتبة</h3>
+      <p class="text-slate-500 leading-7">تختار الترم الأول أو الثاني، وتلاقي فصوله ودروسه بالترتيب من غير ما تدور.</p>
     </div>
-    <div class="card p-7">
+    <div class="card p-7 hover-lift motion-fade-up" style="animation-delay: 60ms">
       <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center text-2xl mb-4">📝</div>
       <h3 class="text-lg font-bold mb-2">تصحيح فوري</h3>
       <p class="text-slate-500 leading-7">بعد ما تسلم، الدرجة بتحسب على السيرفر وبتظهرلك على طول مع مراجعة إجاباتك.</p>
     </div>
-    <div class="card p-7">
+    <div class="card p-7 hover-lift motion-fade-up" style="animation-delay: 120ms">
       <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center text-2xl mb-4">📈</div>
-      <h3 class="text-lg font-bold mb-2">متابعة حقيقية</h3>
-      <p class="text-slate-500 leading-7">كل محاولة بتتسجل باسمك ودرجتها، والمدرس يشوف مين حل ومين لأ.</p>
+      <h3 class="text-lg font-bold mb-2">نتايجك محفوظة</h3>
+      <p class="text-slate-500 leading-7">كل محاولة بتتسجل باسمك، فتقدر تشوف مستواك في أي درس وتتابع نفسك.</p>
     </div>
   </div>
 </section>
 
-<footer class="border-t border-slate-200 bg-white">
-  <div class="mx-auto max-w-6xl px-4 md:px-6 py-8 text-slate-500 text-sm flex flex-col md:flex-row items-center justify-between gap-3">
+<!-- steps -->
+<section class="bg-white border-y border-slate-100">
+  <div class="mx-auto max-w-6xl px-4 md:px-6 py-16 md:py-20">
+    <h2 class="text-2xl md:text-3xl font-extrabold mb-10">بتشتغل إزاي؟</h2>
+    <ol class="grid md:grid-cols-3 gap-6">
+      <li class="rounded-3xl bg-slate-50 p-7 motion-fade-up">
+        <span class="inline-grid place-items-center w-9 h-9 rounded-xl bg-slate-900 text-white font-extrabold mb-4">1</span>
+        <h3 class="font-bold mb-2">ادخل بكودك</h3>
+        <p class="text-slate-500 leading-7">رقم موبايلك + كود الدخول اللي مستر يوسف اداك له.</p>
+      </li>
+      <li class="rounded-3xl bg-slate-50 p-7 motion-fade-up" style="animation-delay: 60ms">
+        <span class="inline-grid place-items-center w-9 h-9 rounded-xl bg-slate-900 text-white font-extrabold mb-4">2</span>
+        <h3 class="font-bold mb-2">اختار الترم</h3>
+        <p class="text-slate-500 leading-7">كارتين قدامك، تختار الترم وتشوف فصوله ودروسه.</p>
+      </li>
+      <li class="rounded-3xl bg-slate-50 p-7 motion-fade-up" style="animation-delay: 120ms">
+        <span class="inline-grid place-items-center w-9 h-9 rounded-xl bg-slate-900 text-white font-extrabold mb-4">3</span>
+        <h3 class="font-bold mb-2">احفظ الدرس وامتحن</h3>
+        <p class="text-slate-500 leading-7">افتح الدرس، حل الاختبار والواجب، وشوف درجتك على طول.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- cta -->
+<section class="mx-auto max-w-6xl px-4 md:px-6 py-16">
+  <div class="rounded-3xl bg-slate-950 text-white p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div>
+      <h2 class="text-2xl md:text-3xl font-extrabold mb-2">جاهز تبدأ؟</h2>
+      <p class="text-slate-300">معاك كود الدخول؟ ادخل على طول. لسه؟ كلم مستر يوسف.</p>
+    </div>
+    <div class="flex gap-3">
+      <a routerLink="/courses" class="btn-primary press">ادخل المنصة</a>
+      @if (!auth.isLoggedIn()) {
+        <a routerLink="/login" class="btn bg-white/10 text-white hover:bg-white/20 press">تسجيل الدخول</a>
+      }
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-slate-100">
+  <div class="mx-auto max-w-6xl px-4 md:px-6 py-8 text-sm text-slate-400 flex flex-col md:flex-row items-center justify-between gap-2">
     <p>© {{ year }} منصة المبرمج — مستر يوسف رأفت</p>
-    <p>صُنعت لتعليم جيل يفهم الكود مش بيحفظه.</p>
+    <p>عربي بالكامل · أولى وتانية ثانوي</p>
   </div>
 </footer>
