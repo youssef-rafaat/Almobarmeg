@@ -1,0 +1,91 @@
+export interface Student {
+  id: number;
+  name: string;
+  grade: string;
+  role: 'student' | 'teacher';
+}
+
+export interface Lesson {
+  id: number;
+  title: string;
+  description: string;
+  sort: number;
+}
+
+export interface Chapter {
+  id: number;
+  title: string;
+  description: string;
+  lessons: Lesson[];
+}
+
+export interface Course {
+  id: number;
+  title: string;
+  grade: string;
+  description: string;
+  chapters: Chapter[];
+}
+
+export interface Question {
+  id: number;
+  question: string;
+  options: string[];
+}
+
+export interface LessonPayload {
+  lesson: {
+    id: number;
+    title: string;
+    description: string;
+    chapter_id: number;
+    course_id: number;
+    video_url: string;
+    pdf_url: string;
+  };
+  questions: Question[];
+}
+
+export type AssessmentKind = 'quiz' | 'homework';
+
+export interface Attempt {
+  id: number;
+  lesson_id: number;
+  lesson_title: string;
+  kind: AssessmentKind;
+  score: number;
+  total: number;
+  created_at: string;
+}
+
+export interface AttemptResult {
+  score: number;
+  total: number;
+  results: boolean[];
+  attempt_id: number;
+}
+
+export interface TeacherStudent {
+  id: number;
+  name: string;
+  phone: string;
+  grade: string;
+  role: string;
+  attempts: number;
+  last_activity: string | null;
+  avg_percent: number | null;
+}
+
+export interface TeacherRecent {
+  student: string;
+  lesson: string;
+  kind: AssessmentKind;
+  score: number;
+  total: number;
+  created_at: string;
+}
+
+export interface TeacherOverview {
+  students: TeacherStudent[];
+  recent: TeacherRecent[];
+}

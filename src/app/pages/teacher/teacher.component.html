@@ -1,0 +1,77 @@
+<section class="mx-auto max-w-6xl px-4 md:px-6 py-12 md:py-16">
+  <h1 class="text-3xl font-extrabold mb-2">لوحة المدرس</h1>
+  <p class="text-slate-500 mb-8">متابعة الطلبة: مين حل، ودرجاته، وآخر نشاط.</p>
+
+  @if (loading()) {
+    <div class="card p-10 text-center text-slate-500">بنحمل البيانات...</div>
+  } @else if (!overview()) {
+    <div class="card p-10 text-center text-slate-500">الصفحة دي للمدرس بس.</div>
+  } @else {
+    <div class="grid sm:grid-cols-3 gap-4 mb-8">
+      <div class="card p-6">
+        <p class="text-3xl font-extrabold text-brand-700">{{ overview()!.students.length }}</p>
+        <p class="text-slate-500 mt-1">طالب مسجل</p>
+      </div>
+      <div class="card p-6">
+        <p class="text-3xl font-extrabold text-brand-700">
+          {{ activeStudents() }}
+        </p>
+        <p class="text-slate-500 mt-1">طالب حل مرة على الأقل</p>
+      </div>
+      <div class="card p-6">
+        <p class="text-3xl font-extrabold text-brand-700">{{ overview()!.recent.length }}</p>
+        <p class="text-slate-500 mt-1">محاولة في آخر 50</p>
+      </div>
+    </div>
+
+    <div class="card overflow-hidden mb-10">
+      <table class="w-full text-right text-sm">
+        <thead class="bg-slate-50 text-slate-500">
+          <tr>
+            <th class="px-5 py-3 font-bold">الطالب</th>
+            <th class="px-5 py-3 font-bold">الصف</th>
+            <th class="px-5 py-3 font-bold">محاولات</th>
+            <th class="px-5 py-3 font-bold">المتوسط</th>
+            <th class="px-5 py-3 font-bold">آخر نشاط</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (student of overview()!.students; track student.id) {
+            <tr class="hover:bg-slate-50">
+              <td class="px-5 py-3 font-bold">
+                {{ student.name }}
+                @if (student.role === 'teacher') {
+                  <span class="text-xs text-brand-700 font-bold">(مدرس)</span>
+                }
+              </td>
+              <td class="px-5 py-3 text-slate-500">{{ gradeLabel(student.grade) }}</td>
+              <td class="px-5 py-3">{{ student.attempts }}</td>
+              <td class="px-5 py-3">{{ student.avg_percent !== null ? student.avg_percent + '%' : '—' }}</td>
+              <td class="px-5 py-3 text-slate-400">
+                {{ student.last_activity ? (student.last_activity | date: 'dd/MM - hh:mm a') : 'لسه' }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="text-lg font-extrabold mb-4">آخر المحاولات</h2>
+    <div class="card divide-y divide-slate-100">
+      @for (row of overview()!.recent; track $index) {
+        <div class="flex items-center justify-between gap-4 px-6 py-4">
+          <div>
+            <p class="font-bold">{{ row.student }}</p>
+            <p class="text-slate-400 text-sm">{{ row.lesson }} · {{ row.kind === 'quiz' ? 'اختبار' : 'واجب' }}</p>
+          </div>
+          <div class="text-left">
+            <p class="font-extrabold">{{ row.score }} / {{ row.total }}</p>
+            <p class="text-slate-400 text-sm">{{ row.created_at | date: 'dd/MM - hh:mm a' }}</p>
+          </div>
+        </div>
+      } @empty {
+        <div class="px-6 py-8 text-center text-slate-500">مفيش محاولات لسه.</div>
+      }
+    </div>
+  }
+</section>

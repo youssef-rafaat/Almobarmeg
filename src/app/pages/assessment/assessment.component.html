@@ -1,0 +1,127 @@
+<section class="mx-auto max-w-3xl px-4 md:px-6 py-10 md:py-14">
+  @if (loading()) {
+    <div class="card p-10 text-center text-slate-500">بنجهز الأسئلة...</div>
+  } @else if (error() && !payload()) {
+    <div class="card p-10 text-center text-slate-500">{{ error() }}</div>
+  } @else if (questions.length === 0) {
+    <div class="card p-10 text-center">
+      <p class="text-slate-500 mb-5">مفيش أسئلة في الجزء ده لسه.</p>
+      <a routerLink="/courses" class="btn-primary">رجوع للكورسات</a>
+    </div>
+  } @else if (result()) {
+    <div class="card p-8 md:p-10 text-center">
+      <p class="text-slate-500 mb-6">{{ title() }} — {{ payload()!.lesson.title }}</p>
+
+      <div
+        class="w-40 h-40 rounded-full mx-auto grid place-items-center mb-6"
+        [class]="percent() >= 60 ? 'bg-brand-50' : 'bg-red-50'"
+      >
+        <div>
+          <p class="text-4xl font-extrabold" [class]="percent() >= 60 ? 'text-brand-700' : 'text-red-600'">
+            {{ percent() }}%
+          </p>
+          <p class="text-slate-500 text-sm">{{ result()!.score }} من {{ result()!.total }}</p>
+        </div>
+      </div>
+
+      <h1 class="text-2xl font-extrabold mb-2">
+        {{ percent() >= 60 ? 'برافو! عديت 🎉' : 'محاولة كويسة، راجع وحاول تاني 💪' }}
+      </h1>
+      <p class="text-slate-500 mb-8">النتيجة اتسجلت باسمك، وتقدر تشوفها في صفحة نتائجي.</p>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <button type="button" class="btn-ghost" (click)="retry()">حاول تاني</button>
+        <a [routerLink]="['/lesson', payload()!.lesson.id]" class="btn-primary">رجوع للدرس</a>
+      </div>
+
+      <div class="mt-10 text-right">
+        <h2 class="font-extrabold mb-4">مراجعة الإجابات</h2>
+        <div class="space-y-2">
+          @for (question of questions; track question.id; let i = $index) {
+            <div
+              class="rounded-2xl px-4 py-3 flex items-start gap-3"
+              [class]="result()!.results[i] ? 'bg-brand-50' : 'bg-red-50'"
+            >
+              <span class="font-extrabold" [class]="result()!.results[i] ? 'text-brand-700' : 'text-red-600'">
+                {{ result()!.results[i] ? '✓' : '✕' }}
+              </span>
+              <p class="text-slate-700 text-sm leading-6">{{ i + 1 }}. {{ question.question }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="flex items-center justify-between gap-4 mb-6">
+      <div>
+        <p class="text-slate-500 text-sm">{{ payload()!.lesson.title }}</p>
+        <h1 class="text-2xl font-extrabold">{{ title() }}</h1>
+      </div>
+      <span class="text-sm font-bold text-slate-500">
+        {{ index() + 1 }} / {{ questions.length }}
+      </span>
+    </div>
+
+    <div class="h-2 rounded-full bg-slate-200 mb-6 overflow-hidden">
+      <div class="h-full bg-brand-500 transition-all" [style.width.%]="progress()"></div>
+    </div>
+
+    <div class="card p-7 md:p-8">
+      <p class="text-lg font-bold leading-8 mb-6">{{ current().question }}</p>
+
+      <div class="space-y-3">
+        @for (option of current().options; track $index; let i = $index) {
+          <button
+            type="button"
+            class="w-full text-right rounded-2xl border px-5 py-4 transition"
+            [class]="
+              answers()[index()] === i
+                ? 'border-brand-500 bg-brand-50 text-brand-900 font-bold'
+                : 'border-slate-200 hover:border-brand-300'
+            "
+            (click)="select(i)"
+          >
+            {{ option }}
+          </button>
+        }
+      </div>
+
+      @if (error()) {
+        <p class="mt-5 rounded-2xl bg-red-50 text-red-700 px-4 py-3 text-sm font-bold">{{ error() }}</p>
+      }
+
+      <div class="flex items-center justify-between gap-3 mt-8">
+        <button type="button" class="btn-ghost" [disabled]="index() === 0" (click)="previous()">
+          السابق
+        </button>
+
+        @if (index() < questions.length - 1) {
+          <button type="button" class="btn-primary" (click)="next()">التالي</button>
+        } @else {
+          <button type="button" class="btn-primary" [disabled]="saving()" (click)="submit()">
+            {{ saving() ? 'بيسلم...' : 'تسليم' }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mt-6">
+      @for (question of questions; track question.id; let i = $index) {
+        <button
+          type="button"
+          class="w-9 h-9 rounded-xl text-sm font-bold"
+          [class]="
+            i === index()
+              ? 'bg-slate-900 text-white'
+              : answers()[i] >= 0
+                ? 'bg-brand-100 text-brand-800'
+                : 'bg-white border border-slate-200 text-slate-500'
+          "
+          (click)="index.set(i)"
+        >
+          {{ i + 1 }}
+        </button>
+      }
+    </div>
+  }
+</section>

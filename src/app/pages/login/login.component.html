@@ -1,0 +1,60 @@
+<section class="min-h-[calc(100vh-4.5rem)] grid place-items-center px-4 py-14">
+  <div class="w-full max-w-md">
+    <div class="card p-8">
+      <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center text-2xl mb-6">
+        🔐
+      </div>
+      <h1 class="text-2xl font-extrabold mb-2">دخول المنصة</h1>
+      <p class="text-slate-500 leading-7 mb-7">
+        اكتب رقم الموبايل المسجل عند مستر يوسف، وكود الدخول اللي اداك له.
+      </p>
+
+      <form (ngSubmit)="submit()" class="space-y-5">
+        <div>
+          <label class="block font-bold mb-2" for="phone">رقم الموبايل</label>
+          <input
+            id="phone"
+            type="tel"
+            inputmode="numeric"
+            maxlength="11"
+            [ngModel]="phone()"
+            (ngModelChange)="phone.set($event)"
+            name="phone"
+            placeholder="01xxxxxxxxx"
+            class="w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
+          />
+        </div>
+
+        <div>
+          <label class="block font-bold mb-2" for="code">كود الدخول</label>
+          <input
+            id="code"
+            type="text"
+            maxlength="6"
+            [ngModel]="code()"
+            (ngModelChange)="code.set($event.toUpperCase())"
+            name="code"
+            placeholder="ABC123"
+            class="w-full rounded-2xl border border-slate-200 px-4 py-3 tracking-[0.4em] font-bold text-center outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
+          />
+        </div>
+
+        @if (error()) {
+          <p class="rounded-2xl bg-red-50 text-red-700 px-4 py-3 text-sm font-bold">{{ error() }}</p>
+        }
+
+        <button type="submit" class="btn-primary w-full" [disabled]="loading()">
+          {{ loading() ? 'بيدخل...' : 'دخول' }}
+        </button>
+      </form>
+
+      <p class="text-slate-400 text-sm mt-6 leading-7">
+        مش لاقي كودك؟ كلم مستر يوسف وهو يديك كود الدخول الخاص بك.
+      </p>
+    </div>
+
+    <p class="text-center mt-6">
+      <a routerLink="/" class="text-slate-500 hover:text-brand-700 text-sm">رجوع للرئيسية</a>
+    </p>
+  </div>
+</section>

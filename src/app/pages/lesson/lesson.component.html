@@ -1,0 +1,59 @@
+<section class="mx-auto max-w-4xl px-4 md:px-6 py-12 md:py-16">
+  @if (loading()) {
+    <div class="card p-10 text-center text-slate-500">بنجهز الدرس...</div>
+  } @else if (!location()) {
+    <div class="card p-10 text-center">
+      <p class="text-slate-500 mb-5">الدرس ده مش موجود أو مش متاح لحسابك.</p>
+      <a routerLink="/courses" class="btn-primary">رجوع للكورسات</a>
+    </div>
+  } @else {
+    <nav class="text-sm text-slate-400 mb-4">
+      <a routerLink="/courses" class="hover:text-brand-700">الكورسات</a>
+      <span class="mx-2">/</span>
+      <a [routerLink]="['/course', location()!.course.id]" class="hover:text-brand-700">
+        {{ location()!.chapter.title }}
+      </a>
+    </nav>
+
+    <h1 class="text-3xl font-extrabold mb-3">{{ location()!.lesson.title }}</h1>
+    @if (location()!.lesson.description) {
+      <p class="text-slate-500 leading-8 mb-8">{{ location()!.lesson.description }}</p>
+    }
+
+    <div class="grid md:grid-cols-2 gap-5 mb-10">
+      <a [routerLink]="['/quiz', location()!.lesson.id]" class="card p-7 hover:border-brand-300">
+        <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center text-xl mb-4">📝</div>
+        <h2 class="font-extrabold mb-1">اختبار الدرس</h2>
+        <p class="text-slate-500 text-sm">أسئلة اختيار من متعدد، والدرجة تظهرلك على طول.</p>
+      </a>
+
+      <a [routerLink]="['/homework', location()!.lesson.id]" class="card p-7 hover:border-brand-300">
+        <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-700 grid place-items-center text-xl mb-4">📒</div>
+        <h2 class="font-extrabold mb-1">واجب الدرس</h2>
+        <p class="text-slate-500 text-sm">تمارين أطول على نفس الدرس، وبتتصحح وتتسجل باسمك.</p>
+      </a>
+    </div>
+
+    <h2 class="text-lg font-extrabold mb-4">محاولاتك في الدرس</h2>
+    @if (attempts().length === 0) {
+      <div class="card p-8 text-center text-slate-500">لسه محلتش حاجة في الدرس ده.</div>
+    } @else {
+      <div class="card divide-y divide-slate-100">
+        @for (attempt of attempts(); track attempt.id) {
+          <div class="flex items-center justify-between gap-4 px-6 py-4">
+            <div>
+              <p class="font-bold">{{ kindLabel(attempt.kind) }}</p>
+              <p class="text-slate-400 text-sm">{{ attempt.created_at | date: 'dd/MM/yyyy - hh:mm a' }}</p>
+            </div>
+            <span
+              class="text-sm font-extrabold px-3 py-1.5 rounded-xl"
+              [class]="percent(attempt) >= 60 ? 'bg-brand-50 text-brand-700' : 'bg-red-50 text-red-700'"
+            >
+              {{ attempt.score }} / {{ attempt.total }} ({{ percent(attempt) }}%)
+            </span>
+          </div>
+        }
+      </div>
+    }
+  }
+</section>

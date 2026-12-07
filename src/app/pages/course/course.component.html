@@ -1,0 +1,63 @@
+<section class="mx-auto max-w-4xl px-4 md:px-6 py-12 md:py-16">
+  @if (!course()) {
+    <div class="card p-10 text-center text-slate-500">بنجهز الكورس...</div>
+  } @else {
+    <nav class="text-sm text-slate-400 mb-4">
+      <a routerLink="/courses" class="hover:text-brand-700">الكورسات</a>
+      <span class="mx-2">/</span>
+      <span>{{ content.gradeLabel(course()!.grade) }}</span>
+    </nav>
+
+    <h1 class="text-3xl font-extrabold mb-2">{{ course()!.title }}</h1>
+    <p class="text-slate-500 leading-7 mb-10">{{ course()!.description }}</p>
+
+    <div class="space-y-4">
+      @for (chapter of course()!.chapters; track chapter.id) {
+        <article class="card overflow-hidden">
+          <button
+            type="button"
+            class="w-full text-right px-6 py-5 flex items-center justify-between gap-4 hover:bg-slate-50"
+            (click)="toggle(chapter.id)"
+          >
+            <div>
+              <h2 class="text-lg font-bold">{{ chapter.title }}</h2>
+              <p class="text-slate-500 text-sm mt-1">{{ chapter.lessons.length }} درس</p>
+            </div>
+            <span class="text-slate-400 text-xl">{{ openChapter() === chapter.id ? '−' : '+' }}</span>
+          </button>
+
+          @if (openChapter() === chapter.id) {
+            <div class="border-t border-slate-100 divide-y divide-slate-100">
+              @for (lesson of chapter.lessons; track lesson.id) {
+                <a
+                  [routerLink]="['/lesson', lesson.id]"
+                  class="flex items-center gap-4 px-6 py-4 hover:bg-brand-50/40"
+                >
+                  <span class="w-9 h-9 shrink-0 rounded-xl bg-slate-100 grid place-items-center text-sm font-bold text-slate-500">
+                    {{ lesson.sort }}
+                  </span>
+                  <span class="flex-1">
+                    <span class="block font-bold">{{ lesson.title }}</span>
+                    @if (lesson.description) {
+                      <span class="block text-slate-500 text-sm mt-1 line-clamp-1">{{ lesson.description }}</span>
+                    }
+                  </span>
+                  @if (bestScore(lesson.id, 'quiz') !== null) {
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700">
+                      اختبار {{ bestScore(lesson.id, 'quiz') }}%
+                    </span>
+                  }
+                  @if (bestScore(lesson.id, 'homework') !== null) {
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">
+                      واجب {{ bestScore(lesson.id, 'homework') }}%
+                    </span>
+                  }
+                </a>
+              }
+            </div>
+          }
+        </article>
+      }
+    </div>
+  }
+</section>

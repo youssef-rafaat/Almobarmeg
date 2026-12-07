@@ -1,0 +1,73 @@
+<section class="bg-gradient-to-b from-slate-900 to-slate-800 text-white">
+  <div class="mx-auto max-w-6xl px-4 md:px-6 py-20 md:py-28 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <span class="inline-block mb-5 px-4 py-1.5 rounded-full bg-brand-500/15 text-brand-300 text-sm font-bold">
+        منصة المبرمج — البرمجة والذكاء الاصطناعي
+      </span>
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-5">
+        اتعلم البرمجة صح،
+        <br />
+        وامتحن نفسك في نفس المكان
+      </h1>
+      <p class="text-slate-300 text-lg leading-8 mb-8">
+        شرح منظم، واجبات واختبارات بتتصحح على السيرفر، ونتايجك محفوظة تقدر ترجعلها في أي وقت.
+        لطلاب الصف الأول والثاني الثانوي.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a routerLink="/courses" class="btn-primary">ابدأ التعلم</a>
+        @if (!auth.isLoggedIn()) {
+          <a routerLink="/login" class="btn bg-white/10 text-white hover:bg-white/20">عندي كود دخول</a>
+        }
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div class="rounded-3xl bg-white/5 border border-white/10 p-6">
+        <p class="text-3xl font-extrabold text-brand-300">2</p>
+        <p class="text-slate-300 mt-1">كورس (أولى وتانية ثانوي)</p>
+      </div>
+      <div class="rounded-3xl bg-white/5 border border-white/10 p-6">
+        <p class="text-3xl font-extrabold text-brand-300">41</p>
+        <p class="text-slate-300 mt-1">درس منظم في فصول</p>
+      </div>
+      <div class="rounded-3xl bg-white/5 border border-white/10 p-6">
+        <p class="text-3xl font-extrabold text-brand-300">1250</p>
+        <p class="text-slate-300 mt-1">سؤال وواجب</p>
+      </div>
+      <div class="rounded-3xl bg-white/5 border border-white/10 p-6">
+        <p class="text-3xl font-extrabold text-brand-300">100%</p>
+        <p class="text-slate-300 mt-1">النتايج محفوظة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 md:px-6 py-16 md:py-20">
+  <h2 class="text-2xl md:text-3xl font-extrabold mb-3">إيه اللي هتلاقيه هنا؟</h2>
+  <p class="text-slate-500 mb-10">كل حاجة محتاجها عشان تمشي في المنهج من الأول للآخر.</p>
+
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="card p-7">
+      <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center text-2xl mb-4">📚</div>
+      <h3 class="text-lg font-bold mb-2">دروس مرتبة</h3>
+      <p class="text-slate-500 leading-7">كل كورس مقسم فصول ودروس بالترتيب، تدخل الدرس وتلاقي شرحه واختباره وواجبه.</p>
+    </div>
+    <div class="card p-7">
+      <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center text-2xl mb-4">📝</div>
+      <h3 class="text-lg font-bold mb-2">تصحيح فوري</h3>
+      <p class="text-slate-500 leading-7">بعد ما تسلم، الدرجة بتحسب على السيرفر وبتظهرلك على طول مع مراجعة إجاباتك.</p>
+    </div>
+    <div class="card p-7">
+      <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center text-2xl mb-4">📈</div>
+      <h3 class="text-lg font-bold mb-2">متابعة حقيقية</h3>
+      <p class="text-slate-500 leading-7">كل محاولة بتتسجل باسمك ودرجتها، والمدرس يشوف مين حل ومين لأ.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-slate-200 bg-white">
+  <div class="mx-auto max-w-6xl px-4 md:px-6 py-8 text-slate-500 text-sm flex flex-col md:flex-row items-center justify-between gap-3">
+    <p>© {{ year }} منصة المبرمج — مستر يوسف رأفت</p>
+    <p>صُنعت لتعليم جيل يفهم الكود مش بيحفظه.</p>
+  </div>
+</footer>

@@ -1,0 +1,33 @@
+<section class="mx-auto max-w-6xl px-4 md:px-6 py-12 md:py-16">
+  <h1 class="text-3xl font-extrabold mb-2">الكورسات</h1>
+  <p class="text-slate-500 mb-10">اختار صفك وابدأ من أول درس.</p>
+
+  @if (error()) {
+    <p class="rounded-2xl bg-red-50 text-red-700 px-4 py-3 font-bold">{{ error() }}</p>
+  } @else if (content.loading() && content.courses().length === 0) {
+    <div class="card p-10 text-center text-slate-500">بنجهز المحتوى...</div>
+  } @else {
+    <div class="grid md:grid-cols-2 gap-6">
+      @for (course of content.courses(); track course.id) {
+        <article class="card p-8 flex flex-col">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center text-2xl">🎓</div>
+            <span class="text-sm font-bold text-brand-700">{{ content.gradeLabel(course.grade) }}</span>
+          </div>
+
+          <h2 class="text-xl font-extrabold mb-3">{{ course.title }}</h2>
+          <p class="text-slate-500 leading-7 mb-6 flex-1">{{ course.description }}</p>
+
+          <div class="flex gap-3 text-sm text-slate-500 mb-6">
+            <span class="px-3 py-1.5 rounded-xl bg-slate-50">{{ course.chapters.length }} فصل</span>
+            <span class="px-3 py-1.5 rounded-xl bg-slate-50">{{ lessonsCount(course) }} درس</span>
+          </div>
+
+          <a [routerLink]="['/course', course.id]" class="btn-primary w-full">ادخل الكورس</a>
+        </article>
+      } @empty {
+        <div class="card p-10 text-center text-slate-500">مفيش كورسات متاحة لحسابك دلوقتي.</div>
+      }
+    </div>
+  }
+</section>
