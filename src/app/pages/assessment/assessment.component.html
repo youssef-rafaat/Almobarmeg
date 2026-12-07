@@ -21,8 +21,8 @@
         </div>
 
         <div class="rounded-3xl bg-white/10 ring-1 ring-white/15 px-6 py-4 text-center motion-score">
-          <p class="text-3xl font-extrabold text-brand-300">{{ percent() }}%</p>
-          <p class="text-xs text-slate-300 mt-1">{{ result()!.score }} من {{ result()!.total }}</p>
+          <p class="text-3xl font-extrabold text-brand-300">{{ result()!.score }} من {{ result()!.total }}</p>
+          <p class="text-xs text-slate-300 mt-1">درجة الطالب</p>
         </div>
       </div>
 
@@ -37,7 +37,7 @@
         </div>
         <div class="px-5 py-4">
           <dt class="text-xs text-slate-400 mb-1">اسم الطالب</dt>
-          <dd class="font-extrabold">{{ result()!.student.name }}</dd>
+          <dd class="font-extrabold break-words leading-snug">{{ result()!.student.name }}</dd>
         </div>
         <div class="px-5 py-4">
           <dt class="text-xs text-slate-400 mb-1">رقم الموبايل</dt>

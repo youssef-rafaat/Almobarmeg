@@ -10,6 +10,7 @@ export interface Lesson {
   title: string;
   description: string;
   sort: number;
+  content?: string | null;
 }
 
 export type Term = 1 | 2;
