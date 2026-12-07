@@ -27,13 +27,12 @@ export class ResultsComponent implements OnInit {
     return attempt.total ? Math.round((attempt.score / attempt.total) * 100) : 0;
   }
 
-  average(): number {
+  averageScore(): { score: number; total: number } {
     const list = this.attempts();
-    if (list.length === 0) {
-      return 0;
-    }
-    const sum = list.reduce((total, a) => total + this.percent(a), 0);
-    return Math.round(sum / list.length);
+    return {
+      score: list.reduce((sum, a) => sum + a.score, 0),
+      total: list.reduce((sum, a) => sum + a.total, 0),
+    };
   }
 
   kindLabel(kind: string): string {

@@ -46,12 +46,14 @@ export class CourseComponent implements OnInit {
     this.openChapter.set(this.openChapter() === chapterId ? null : chapterId);
   }
 
-  bestScore(lessonId: number, kind: 'quiz' | 'homework'): number | null {
+  bestScore(lessonId: number, kind: 'quiz' | 'homework'): string | null {
     const list = this.attempts().filter((a) => a.lesson_id === lessonId && a.kind === kind);
     if (list.length === 0) {
       return null;
     }
-    const best = Math.max(...list.map((a) => (a.total ? Math.round((a.score / a.total) * 100) : 0)));
-    return best;
+    const best = list.reduce((top, a) =>
+      a.total && (!top.total || a.score / a.total > top.score / top.total) ? a : top,
+    );
+    return `${best.score} من ${best.total}`;
   }
 }

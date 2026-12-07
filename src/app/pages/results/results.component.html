@@ -16,7 +16,9 @@
         <p class="text-slate-500 mt-1">محاولة</p>
       </div>
       <div class="card p-6">
-        <p class="text-3xl font-extrabold text-brand-700">{{ average() }}%</p>
+        <p class="text-3xl font-extrabold text-brand-700">
+          {{ averageScore().score }} من {{ averageScore().total }}
+        </p>
         <p class="text-slate-500 mt-1">متوسط درجاتك</p>
       </div>
       <div class="card p-6">
@@ -40,7 +42,7 @@
             class="text-sm font-extrabold px-3 py-1.5 rounded-xl"
             [class]="percent(attempt) >= 60 ? 'bg-brand-50 text-brand-700' : 'bg-red-50 text-red-700'"
           >
-            {{ percent(attempt) }}%
+            {{ attempt.score }} من {{ attempt.total }}
           </span>
         </a>
       }

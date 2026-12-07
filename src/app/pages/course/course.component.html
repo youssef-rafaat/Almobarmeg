@@ -66,12 +66,12 @@
                   </span>
                   @if (bestScore(lesson.id, 'quiz') !== null) {
                     <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700">
-                      اختبار {{ bestScore(lesson.id, 'quiz') }}%
+                      اختبار {{ bestScore(lesson.id, 'quiz') }}
                     </span>
                   }
                   @if (bestScore(lesson.id, 'homework') !== null) {
                     <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">
-                      واجب {{ bestScore(lesson.id, 'homework') }}%
+                      واجب {{ bestScore(lesson.id, 'homework') }}
                     </span>
                   }
                 </a>
