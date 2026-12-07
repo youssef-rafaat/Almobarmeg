@@ -163,3 +163,157 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- theme toggle ---------- */
+.theme-toggle {
+  @apply grid place-items-center w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 transition-colors;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- dark theme ---------- */
+/* the whole app is built from a small set of utilities, so the theme is one scoped override block
+   instead of a dark: variant on every element */
+.dark body {
+  @apply bg-slate-950 text-slate-100;
+}
+
+.dark .card {
+  @apply bg-slate-900 border-slate-800;
+}
+
+.dark .btn-ghost {
+  @apply bg-slate-900 text-slate-200 border-slate-700 hover:border-brand-500 hover:text-brand-300;
+}
+
+.dark .bg-white {
+  background-color: #0f172a;
+}
+
+.dark .bg-slate-50 {
+  background-color: #111c33;
+}
+
+.dark .bg-slate-100 {
+  background-color: #1e293b;
+}
+
+.dark .bg-slate-200 {
+  background-color: #334155;
+}
+
+.dark .bg-brand-50 {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+
+.dark .bg-brand-50\/40 {
+  background-color: rgba(16, 185, 129, 0.1);
+}
+
+.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.14);
+}
+
+.dark .text-slate-900 {
+  color: #f1f5f9;
+}
+
+.dark .text-slate-700 {
+  color: #cbd5e1;
+}
+
+.dark .text-slate-600 {
+  color: #cbd5e1;
+}
+
+.dark .text-slate-500 {
+  color: #94a3b8;
+}
+
+.dark .text-slate-400 {
+  color: #94a3b8;
+}
+
+.dark .text-slate-300 {
+  color: #cbd5e1;
+}
+
+.dark .text-brand-700 {
+  color: #6ee7b7;
+}
+
+.dark .text-brand-800 {
+  color: #a7f3d0;
+}
+
+.dark .text-red-700 {
+  color: #fca5a5;
+}
+
+.dark .text-red-600 {
+  color: #f87171;
+}
+
+.dark .border-slate-100 {
+  border-color: #1e293b;
+}
+
+.dark .border-slate-200 {
+  border-color: #1e293b;
+}
+
+.dark .border-red-200 {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.dark .border-brand-200 {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1e293b;
+}
+
+.dark .hover\:bg-slate-50:hover {
+  background-color: #16233c;
+}
+
+.dark .hover\:bg-brand-50\/40:hover {
+  background-color: rgba(16, 185, 129, 0.12);
+}
+
+.dark .hover\:text-brand-700:hover {
+  color: #6ee7b7;
+}
+
+.dark .hover\:bg-white:hover {
+  background-color: #16233c;
+}
+
+.dark .shadow-sm {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  border-color: #1e293b;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #64748b;
+}
+
+/* page-level fade so a theme switch and a route change feel the same */
+html.dark {
+  background-color: #020617;
+}
