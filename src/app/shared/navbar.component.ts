@@ -18,21 +18,21 @@ import { AuthService } from '../core/auth.service';
           <a
             routerLink="/courses"
             routerLinkActive="text-brand-300"
-            class="px-3 py-2 rounded-xl hover:bg-white/10"
+            class="px-3 py-2 rounded-xl whitespace-nowrap hover:bg-white/10"
             >المحتوى</a
           >
           @if (auth.isLoggedIn()) {
             <a
               routerLink="/results"
               routerLinkActive="text-brand-300"
-              class="px-3 py-2 rounded-xl hover:bg-white/10"
+              class="px-3 py-2 rounded-xl whitespace-nowrap hover:bg-white/10"
               >نتائجي</a
             >
             @if (auth.isTeacher()) {
               <a
                 routerLink="/teacher"
                 routerLinkActive="text-brand-300"
-                class="px-3 py-2 rounded-xl hover:bg-white/10"
+                class="px-3 py-2 rounded-xl whitespace-nowrap hover:bg-white/10"
                 >لوحة المدرس</a
               >
             }
@@ -48,7 +48,7 @@ import { AuthService } from '../core/auth.service';
               خروج
             </button>
           } @else {
-            <a routerLink="/login" class="text-sm px-4 py-2 rounded-xl bg-brand-500 text-slate-900 font-bold">
+            <a routerLink="/login" class="text-sm px-4 py-2 rounded-xl whitespace-nowrap bg-brand-500 text-slate-900 font-bold">
               دخول
             </a>
           }
