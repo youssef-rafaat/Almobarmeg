@@ -18,11 +18,13 @@ interface LoginResponse {
 export class AuthService {
   private readonly tokenSignal = signal<string | null>(localStorage.getItem(TOKEN_KEY));
   private readonly studentSignal = signal<Student | null>(this.readStudent());
+  private readonly sessionExpiredSignal = signal(false);
 
   readonly token = this.tokenSignal.asReadonly();
   readonly student = this.studentSignal.asReadonly();
   readonly isLoggedIn = computed(() => !!this.tokenSignal());
   readonly isTeacher = computed(() => this.studentSignal()?.role === 'teacher');
+  readonly sessionExpired = this.sessionExpiredSignal.asReadonly();
 
   async login(phone: string, code: string): Promise<{ ok: boolean; error?: string }> {
     const { data, error } = await supabase.rpc('student_login', {
@@ -43,12 +45,22 @@ export class AuthService {
       return { ok: false, error: 'الرقم أو الكود غلط. راجع بياناتك مع مستر يوسف.' };
     }
 
+    this.sessionExpiredSignal.set(false);
     this.tokenSignal.set(result.token);
     this.studentSignal.set(result.student);
     localStorage.setItem(TOKEN_KEY, result.token);
     localStorage.setItem(STUDENT_KEY, JSON.stringify(result.student));
 
     return { ok: true };
+  }
+
+  expireSession(): void {
+    this.logout();
+    this.sessionExpiredSignal.set(true);
+  }
+
+  clearExpired(): void {
+    this.sessionExpiredSignal.set(false);
   }
 
   logout(): void {

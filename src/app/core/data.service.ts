@@ -118,7 +118,7 @@ export class DataService {
   }
 
   private expire(): void {
-    this.auth.logout();
+    this.auth.expireSession();
     void this.router.navigate(['/login']);
   }
 }

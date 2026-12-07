@@ -10,7 +10,7 @@ import { AuthService } from '../../core/auth.service';
   templateUrl: './login.component.html',
 })
 export class LoginComponent {
-  private readonly auth = inject(AuthService);
+  readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
   readonly phone = signal('');

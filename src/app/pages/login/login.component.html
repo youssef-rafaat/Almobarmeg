@@ -9,6 +9,12 @@
         اكتب رقم الموبايل المسجل عند مستر يوسف، وكود الدخول اللي اداك له.
       </p>
 
+      @if (auth.sessionExpired()) {
+        <p class="rounded-2xl bg-amber-50 text-amber-900 px-4 py-3 text-sm font-bold mb-6">
+          انتهت الجلسة، سجّل دخول تاني.
+        </p>
+      }
+
       <form (ngSubmit)="submit()" class="space-y-5">
         <div>
           <label class="block font-bold mb-2" for="phone">رقم الموبايل</label>
