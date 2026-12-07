@@ -14,7 +14,10 @@ import { ThemeService } from '../core/theme.service';
       >
         <a routerLink="/" class="flex items-center gap-2 text-base sm:text-lg font-extrabold shrink-0">
           <span class="w-9 h-9 rounded-2xl bg-brand-500 grid place-items-center text-slate-900">&lt;/&gt;</span>
-          <span>المبرمج</span>
+          <span class="flex flex-col leading-tight">
+            <span>المبرمج</span>
+            <span class="text-[10px] sm:text-[11px] font-bold tracking-[0.18em] text-brand-300" dir="ltr">Elmobarmeg</span>
+          </span>
         </a>
 
         <div class="ms-auto flex items-center gap-1.5 sm:gap-2 order-2 md:order-3">
