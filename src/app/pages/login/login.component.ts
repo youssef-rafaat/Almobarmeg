@@ -46,6 +46,6 @@ export class LoginComponent {
       return;
     }
 
-    await this.router.navigate([this.auth.isTeacher() ? '/teacher' : '/courses']);
+    await this.router.navigate([this.auth.isTeacher() ? '/admin' : '/courses']);
   }
 }

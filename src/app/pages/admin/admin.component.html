@@ -1,0 +1,207 @@
+<section class="mx-auto max-w-6xl px-4 md:px-6 py-10 md:py-14">
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+    <div>
+      <h1 class="text-3xl font-extrabold mb-2">لوحة التحكم</h1>
+      <p class="text-slate-500">إدارة الطلبة: إضافة، تعديل، أكواد الدخول، وإلغاء التنشيط.</p>
+    </div>
+    <button
+      type="button"
+      class="px-5 py-3 rounded-2xl bg-brand-500 text-slate-900 font-extrabold press"
+      (click)="openAdd()"
+    >
+      + طالب جديد
+    </button>
+  </div>
+
+  @if (message(); as msg) {
+    <div
+      class="mb-6 rounded-2xl px-5 py-4 text-sm font-bold"
+      [class]="msg.kind === 'ok' ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'"
+    >
+      {{ msg.text }}
+    </div>
+  }
+
+  <div class="grid sm:grid-cols-4 gap-4 mb-8">
+    <div class="card p-5">
+      <p class="text-2xl font-extrabold text-brand-700">{{ totals().all }}</p>
+      <p class="text-slate-500 text-sm mt-1">إجمالي الحسابات</p>
+    </div>
+    <div class="card p-5">
+      <p class="text-2xl font-extrabold text-brand-700">{{ totals().students }}</p>
+      <p class="text-slate-500 text-sm mt-1">طلبة</p>
+    </div>
+    <div class="card p-5">
+      <p class="text-2xl font-extrabold text-brand-700">{{ totals().active }}</p>
+      <p class="text-slate-500 text-sm mt-1">حساب منشط</p>
+    </div>
+    <div class="card p-5">
+      <p class="text-2xl font-extrabold text-brand-700">{{ totals().attempts }}</p>
+      <p class="text-slate-500 text-sm mt-1">إجمالي المحاولات</p>
+    </div>
+  </div>
+
+  <div class="mb-4">
+    <input
+      type="search"
+      placeholder="ابحث بالاسم أو رقم الموبايل..."
+      class="w-full md:w-96 rounded-2xl border border-slate-200 px-4 py-3 text-sm"
+      [ngModel]="search()"
+      (ngModelChange)="search.set($event)"
+    />
+  </div>
+
+  @if (loading()) {
+    <div class="card p-10 text-center text-slate-500">بنحمل البيانات...</div>
+  } @else {
+    <div class="card overflow-x-auto">
+      <table class="w-full text-right text-sm min-w-[52rem]">
+        <thead class="bg-slate-50 text-slate-500">
+          <tr>
+            <th class="px-4 py-3 font-bold">الطالب</th>
+            <th class="px-4 py-3 font-bold">الموبايل</th>
+            <th class="px-4 py-3 font-bold">الصف</th>
+            <th class="px-4 py-3 font-bold">كود الدخول</th>
+            <th class="px-4 py-3 font-bold">محاولات</th>
+            <th class="px-4 py-3 font-bold">المتوسط</th>
+            <th class="px-4 py-3 font-bold">الحالة</th>
+            <th class="px-4 py-3 font-bold">إجراءات</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (student of filtered(); track student.id) {
+            <tr class="hover:bg-slate-50 align-top">
+              <td class="px-4 py-3 font-bold">
+                {{ student.name }}
+                @if (student.role !== 'student') {
+                  <span class="text-xs text-brand-700 font-bold">({{ student.role === 'teacher' ? 'مدرس' : student.role }})</span>
+                }
+              </td>
+              <td class="px-4 py-3 text-slate-500" dir="ltr">{{ student.phone }}</td>
+              <td class="px-4 py-3 text-slate-500">{{ gradeLabel(student.grade) }}</td>
+              <td class="px-4 py-3 font-mono font-bold tracking-widest">{{ student.access_code }}</td>
+              <td class="px-4 py-3">{{ student.attempts }}</td>
+              <td class="px-4 py-3">{{ student.avg_percent !== null ? student.avg_percent + '%' : '—' }}</td>
+              <td class="px-4 py-3">
+                @if (student.is_active) {
+                  <span class="text-xs font-bold text-emerald-700 bg-emerald-50 rounded-full px-2.5 py-1">منشط</span>
+                } @else {
+                  <span class="text-xs font-bold text-rose-700 bg-rose-50 rounded-full px-2.5 py-1">غير منشط</span>
+                }
+              </td>
+              <td class="px-4 py-3">
+                <div class="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold press"
+                    (click)="openEdit(student)"
+                  >
+                    تعديل
+                  </button>
+                  @if (student.role === 'student') {
+                    <button
+                      type="button"
+                      class="px-2.5 py-1.5 rounded-xl text-xs font-bold press"
+                      [class]="student.is_active ? 'bg-amber-100 hover:bg-amber-200 text-amber-900' : 'bg-emerald-100 hover:bg-emerald-200 text-emerald-900'"
+                      (click)="toggleActive(student)"
+                    >
+                      {{ student.is_active ? 'الغاء التنشيط' : 'تنشيط' }}
+                    </button>
+                    <button
+                      type="button"
+                      class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold press"
+                      (click)="resetCode(student)"
+                    >
+                      كود جديد
+                    </button>
+                    <button
+                      type="button"
+                      class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-bold press"
+                      (click)="remove(student)"
+                    >
+                      حذف
+                    </button>
+                  }
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="8" class="px-4 py-10 text-center text-slate-500">مفيش نتائج.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (formOpen()) {
+    <div class="fixed inset-0 z-50 bg-slate-950/50 grid place-items-center p-4" (click)="closeForm()">
+      <div class="card w-full max-w-lg p-6 bg-white" (click)="$event.stopPropagation()">
+        <h2 class="text-xl font-extrabold mb-4">
+          {{ editingId() === null ? 'طالب جديد' : 'تعديل بيانات الطالب' }}
+        </h2>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-bold mb-1.5">الاسم</label>
+            <input
+              class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm"
+              [ngModel]="form().name"
+              (ngModelChange)="update('name', $event)"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-1.5">رقم الموبايل</label>
+            <input
+              class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm"
+              dir="ltr"
+              inputmode="numeric"
+              [ngModel]="form().phone"
+              (ngModelChange)="update('phone', $event)"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-1.5">الصف</label>
+            <select
+              class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm"
+              [ngModel]="form().grade"
+              (ngModelChange)="update('grade', $event)"
+            >
+              <option value="1st-secondary">الصف الأول الثانوي</option>
+              <option value="2nd-secondary">الصف الثاني الثانوي</option>
+              <option value="foundation">التأسيس</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-1.5">كود الدخول (6 حروف/أرقام — سيبه فاضي ونجيبه تلقائي)</label>
+            <input
+              class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-mono tracking-widest"
+              dir="ltr"
+              [ngModel]="form().code"
+              (ngModelChange)="update('code', $event)"
+            />
+          </div>
+        </div>
+
+        <div class="flex gap-3 mt-6">
+          <button
+            type="button"
+            class="flex-1 px-4 py-3 rounded-2xl bg-brand-500 text-slate-900 font-extrabold press disabled:opacity-60"
+            [disabled]="busy()"
+            (click)="save()"
+          >
+            {{ busy() ? 'بنحفظ...' : 'حفظ' }}
+          </button>
+          <button
+            type="button"
+            class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 font-bold press"
+            (click)="closeForm()"
+          >
+            إلغاء
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</section>

@@ -9,6 +9,7 @@ const STUDENT_KEY = 'almobarmeg.student';
 interface LoginResponse {
   ok: boolean;
   error?: string;
+  message?: string;
   token?: string;
   student?: Student;
 }
@@ -36,6 +37,9 @@ export class AuthService {
     const result = data as LoginResponse | null;
 
     if (!result?.ok || !result.token || !result.student) {
+      if (result?.error === 'inactive' && result.message) {
+        return { ok: false, error: result.message };
+      }
       return { ok: false, error: 'الرقم أو الكود غلط. راجع بياناتك مع مستر يوسف.' };
     }
 

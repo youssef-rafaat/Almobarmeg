@@ -1,0 +1,248 @@
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+import { ContentService } from '../../core/content.service';
+import { DataService } from '../../core/data.service';
+import { AdminStudent } from '../../core/models';
+
+interface AdminForm {
+  name: string;
+  phone: string;
+  grade: string;
+  role: string;
+  code: string;
+}
+
+@Component({
+  selector: 'app-admin',
+  imports: [DatePipe, FormsModule],
+  templateUrl: './admin.component.html',
+})
+export class AdminComponent implements OnInit {
+  private readonly data = inject(DataService);
+  readonly content = inject(ContentService);
+
+  readonly students = signal<AdminStudent[]>([]);
+  readonly loading = signal(true);
+  readonly busy = signal(false);
+  readonly message = signal<{ kind: 'ok' | 'err'; text: string } | null>(null);
+  readonly search = signal('');
+  readonly formOpen = signal(false);
+  readonly editingId = signal<number | null>(null);
+  readonly form = signal<AdminForm>({
+    name: '',
+    phone: '',
+    grade: '1st-secondary',
+    role: 'student',
+    code: '',
+  });
+
+  readonly filtered = computed(() => {
+    const q = this.search().trim().toLowerCase();
+    const rows = this.students();
+    if (!q) {
+      return rows;
+    }
+    return rows.filter(
+      (student) => student.name.toLowerCase().includes(q) || student.phone.includes(q),
+    );
+  });
+
+  readonly totals = computed(() => {
+    const rows = this.students();
+    return {
+      all: rows.length,
+      active: rows.filter((row) => row.is_active).length,
+      students: rows.filter((row) => row.role === 'student').length,
+      attempts: rows.reduce((sum, row) => sum + row.attempts, 0),
+    };
+  });
+
+  async ngOnInit(): Promise<void> {
+    await this.reload();
+  }
+
+  async reload(): Promise<void> {
+    try {
+      this.students.set(await this.data.adminStudents());
+    } catch {
+      this.flash('err', 'مش قادر أجيب قائمة الطلبة.');
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
+  gradeLabel(grade: string): string {
+    return this.content.gradeLabel(grade);
+  }
+
+  openAdd(): void {
+    this.editingId.set(null);
+    this.form.set({ name: '', phone: '', grade: '1st-secondary', role: 'student', code: '' });
+    this.formOpen.set(true);
+  }
+
+  openEdit(student: AdminStudent): void {
+    this.editingId.set(student.id);
+    this.form.set({
+      name: student.name,
+      phone: student.phone,
+      grade: student.grade,
+      role: student.role,
+      code: student.access_code,
+    });
+    this.formOpen.set(true);
+  }
+
+  closeForm(): void {
+    this.formOpen.set(false);
+  }
+
+  update(key: keyof AdminForm, value: string): void {
+    this.form.set({ ...this.form(), [key]: value });
+  }
+
+  async save(): Promise<void> {
+    if (this.busy()) {
+      return;
+    }
+    const payload = this.form();
+    if (payload.name.trim().length < 2) {
+      this.flash('err', 'اكتب اسم الطالب.');
+      return;
+    }
+    if (payload.phone.replace(/\D/g, '').length !== 11) {
+      this.flash('err', 'رقم الموبايل لازم 11 رقم.');
+      return;
+    }
+    if (payload.code.trim() && payload.code.trim().length !== 6) {
+      this.flash('err', 'كود الدخول 6 حروف/أرقام.');
+      return;
+    }
+
+    this.busy.set(true);
+    try {
+      const result = await this.data.adminSaveStudent({
+        id: this.editingId(),
+        name: payload.name,
+        phone: payload.phone,
+        grade: payload.grade,
+        role: payload.role,
+        code: payload.code,
+      });
+      if (!result.ok) {
+        this.flash('err', this.errorText(result.error));
+        return;
+      }
+      this.formOpen.set(false);
+      this.flash(
+        'ok',
+        this.editingId() === null
+          ? `تمت الإضافة. كود الدخول: ${result.access_code ?? payload.code}`
+          : 'تم تعديل بيانات الطالب.',
+      );
+      await this.reload();
+    } catch {
+      this.flash('err', 'حصل خطأ، جرب تاني.');
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  async toggleActive(student: AdminStudent): Promise<void> {
+    if (this.busy()) {
+      return;
+    }
+    const question = student.is_active
+      ? `تأكيد إلغاء تنشيط ${student.name}؟ مش هيقدر يدخل المنصة.`
+      : `تأكيد تنشيط ${student.name}؟`;
+    if (!window.confirm(question)) {
+      return;
+    }
+    this.busy.set(true);
+    try {
+      const result = await this.data.adminToggleActive(student.id);
+      if (!result.ok) {
+        this.flash('err', this.errorText(result.error));
+        return;
+      }
+      this.flash(
+        'ok',
+        result.is_active ? `تم تنشيط ${student.name}.` : `تم إلغاء تنشيط ${student.name}.`,
+      );
+      await this.reload();
+    } catch {
+      this.flash('err', 'حصل خطأ، جرب تاني.');
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  async resetCode(student: AdminStudent): Promise<void> {
+    if (this.busy()) {
+      return;
+    }
+    if (!window.confirm(`توليد كود جديد لـ ${student.name}؟ الكود القديم هيتوقف.`)) {
+      return;
+    }
+    this.busy.set(true);
+    try {
+      const result = await this.data.adminSetCode(student.id, '');
+      if (!result.ok) {
+        this.flash('err', this.errorText(result.error));
+        return;
+      }
+      this.flash('ok', `كود ${student.name} الجديد: ${result.access_code}`);
+      await this.reload();
+    } catch {
+      this.flash('err', 'حصل خطأ، جرب تاني.');
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  async remove(student: AdminStudent): Promise<void> {
+    if (this.busy()) {
+      return;
+    }
+    if (!window.confirm(`حذف ${student.name} نهائي؟ كل درجاته ومحاولاته هتتشال.`)) {
+      return;
+    }
+    this.busy.set(true);
+    try {
+      const result = await this.data.adminDeleteStudent(student.id);
+      if (!result.ok) {
+        this.flash('err', this.errorText(result.error));
+        return;
+      }
+      this.flash('ok', `تم حذف ${student.name}.`);
+      await this.reload();
+    } catch {
+      this.flash('err', 'حصل خطأ، جرب تاني.');
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  private errorText(code?: string): string {
+    switch (code) {
+      case 'phone_exists':
+        return 'الرقم ده مسجل لطالب تاني.';
+      case 'phone':
+        return 'رقم الموبايل لازم 11 رقم.';
+      case 'name':
+        return 'اكتب اسم الطالب.';
+      case 'protected':
+        return 'الحساب ده مش طالب عادي، مش مسموح تغييره من هنا.';
+      case 'not_found':
+        return 'الطالب مش موجود.';
+      default:
+        return 'حصل خطأ، جرب تاني.';
+    }
+  }
+
+  private flash(kind: 'ok' | 'err', text: string): void {
+    this.message.set({ kind, text });
+  }
+}

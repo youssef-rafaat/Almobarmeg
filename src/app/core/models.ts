@@ -120,3 +120,37 @@ export interface TeacherOverview {
   students: TeacherStudent[];
   recent: TeacherRecent[];
 }
+
+export interface AdminStudent {
+  id: number;
+  name: string;
+  phone: string;
+  grade: string;
+  role: string;
+  is_active: boolean;
+  access_code: string;
+  attempts: number;
+  last_activity: string | null;
+  avg_percent: number | null;
+}
+
+export interface AdminSaveResult {
+  ok: boolean;
+  error?: string;
+  id?: number;
+  access_code?: string;
+}
+
+export interface AdminAttemptRow {
+  lesson: string;
+  kind: AssessmentKind;
+  score: number;
+  total: number;
+  created_at: string;
+}
+
+export interface AdminStudentDetail {
+  student: AdminStudent;
+  attempts: AdminAttemptRow[];
+  lessons_done: number;
+}

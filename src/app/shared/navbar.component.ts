@@ -71,10 +71,10 @@ import { ThemeService } from '../core/theme.service';
             >
             @if (auth.isTeacher()) {
               <a
-                routerLink="/teacher"
+                routerLink="/admin"
                 routerLinkActive="text-brand-300 bg-white/5"
                 class="px-3 py-2 rounded-xl whitespace-nowrap hover:bg-white/10 transition-colors"
-                >لوحة المدرس</a
+                >لوحة التحكم</a
               >
             }
           }

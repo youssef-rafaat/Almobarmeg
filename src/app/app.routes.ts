@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { authGuard, teacherGuard } from './core/auth.guard';
+import { adminGuard, authGuard, teacherGuard } from './core/auth.guard';
 
 export const routes: Routes = [
   {
@@ -53,6 +53,12 @@ export const routes: Routes = [
     title: 'نتائجي | المبرمج',
     canActivate: [authGuard],
     loadComponent: () => import('./pages/results/results.component').then((m) => m.ResultsComponent),
+  },
+  {
+    path: 'admin',
+    title: 'لوحة التحكم | المبرمج',
+    canActivate: [authGuard, adminGuard],
+    loadComponent: () => import('./pages/admin/admin.component').then((m) => m.AdminComponent),
   },
   {
     path: 'teacher',
