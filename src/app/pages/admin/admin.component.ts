@@ -320,7 +320,7 @@ export class AdminComponent implements OnInit {
 
   waMessage(student: AdminStudent): string {
     return [
-      `ازيك يا ${student.name} 💚`,
+      `ازيك يا ${this.firstName(student.name)} 💚`,
       'دي بيانات دخولك علي منصة المبرمج الخاصة بمادة البرمجة مع مستر يوسف رافت',
       '',
       'رقم التليفون',
@@ -331,6 +331,10 @@ export class AdminComponent implements OnInit {
       'حافظ عليهم علشان دول دليلك الوحيد انك مسجل علي المنصة',
       'بالتوفيق 💚',
     ].join('\n');
+  }
+
+  firstName(name: string): string {
+    return (name ?? '').trim().split(/\s+/)[0] ?? '';
   }
 
   sendWhatsApp(student: AdminStudent): void {
