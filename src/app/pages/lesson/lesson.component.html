@@ -23,18 +23,9 @@
     <h1 class="text-3xl font-extrabold mb-3 motion-fade-up" [style.animation-delay.ms]="30">
       {{ location()!.lesson.title }}
     </h1>
-    @if (location()!.lesson.description) {
-      <p class="text-slate-500 leading-8 mb-8 motion-fade-up" [style.animation-delay.ms]="60">
-        {{ location()!.lesson.description }}
-      </p>
-    }
-
-    @if (location()!.lesson.content) {
-      <article
-        class="card p-6 md:p-8 mb-10 motion-fade-up whitespace-pre-line leading-9 text-slate-700 text-right"
-        [style.animation-delay.ms]="60"
-      >{{ location()!.lesson.content }}</article>
-    }
+    <p class="text-slate-500 leading-8 mb-8 motion-fade-up" [style.animation-delay.ms]="60">
+      الشرح في الملزمة المطبوعة. هنا بتحل اختبار الدرس وواجبه بس.
+    </p>
 
     <div class="grid md:grid-cols-2 gap-5 mb-10">
       <a
