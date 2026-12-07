@@ -102,6 +102,8 @@ export interface TeacherStudent {
   attempts: number;
   last_activity: string | null;
   avg_percent: number | null;
+  avg_score: number | null;
+  avg_total: number | null;
 }
 
 export interface TeacherRecent {
