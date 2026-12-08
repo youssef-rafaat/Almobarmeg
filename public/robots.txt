@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Allow: /login
+Disallow: /courses
+Disallow: /course/
+Disallow: /lesson/
+Disallow: /quiz/
+Disallow: /homework/
+Disallow: /results
+Disallow: /admin
+Disallow: /teacher
+
+Sitemap: https://elmobarmeg.vercel.app/sitemap.xml
